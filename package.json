@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/build.mjs",
+    "build:billing-test": "VITE_BILLING_TEST_ENABLED=true vite build --mode billing-test",
+    "test:build-mode": "node --test tests/buildMode.test.js",
     "preview": "vite preview",
     "test:booking": "node scripts/test-demo-booking.mjs"
   },

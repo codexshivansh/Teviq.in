@@ -23,6 +23,7 @@ import {
   FiTrendingUp,
   FiZap,
 } from 'react-icons/fi';
+import { billingTestAvailable } from '../lib/billingTest';
 
 export const navLinks = [
   { label: 'Product', href: '/product' },
@@ -423,9 +424,9 @@ export const steps = [
 ];
 
 export const faqs = [
-  ...((import.meta.env.MODE !== 'production' && import.meta.env.VITE_BILLING_TEST_ENABLED === 'true') ? [{
+  ...(billingTestAvailable() ? [{
     question: 'How do the trial and autopay work?',
-    answer: 'In the test subscription flow, start a 72-hour trial and authorize monthly autopay. Your dashboard shows the exact first-charge deadline and amount. Cancel through Plans & payment before that deadline and check for cancellation confirmation to stop the scheduled charge. Your remaining trial time is preserved. A debit already in progress requires support review.'
+    answer: 'In the test subscription flow, the first monthly charge is scheduled 78 hours after setup, during day four. Authorize autopay within six hours to receive at least 72 hours of AI trial access. If authorization is too late, Teviq closes that mandate and asks you to approve a new one. Check the exact charge date, any authorization amount, and plan price in checkout. Cancel through Plans & payment before the first charge and wait for provider confirmation.'
   }] : []),
   {
     question: 'Is Teviq for B2B or D2C businesses?',
