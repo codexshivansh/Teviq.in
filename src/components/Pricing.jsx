@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { FiArrowUpRight, FiCheck, FiInstagram } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import { Link } from '../lib/router';
-import { billingTestAvailable, isStagingSite } from '../lib/billingTest';
+import { billingTestAvailable, creditPricingPreview, isStagingSite } from '../lib/billingTest';
 import { pricingPlans } from '../data/content';
 import Reveal from './experience/Reveal';
 import { SectionIntro } from './experience/ExperienceSections';
@@ -17,6 +17,91 @@ const channelFeature = {
   WhatsApp: 'whatsapp',
   'Instagram DM': 'instagram',
 };
+const creditOfferVersion = 'credit-subscription-inr-v1';
+
+function matchedCreditOffer(offer) {
+  return offer?.version === creditOfferVersion && offer.name === 'Teviq' && offer.currency === 'INR' &&
+    offer.interval === 'month' && Number.isSafeInteger(offer.amountMinor) && offer.amountMinor > 0 &&
+    Number.isSafeInteger(offer.monthlyCredits) && offer.monthlyCredits > 0 && offer.trialDays === 3 &&
+    Array.isArray(offer.channels) && offer.channels.length === 3 &&
+    ['widget', 'whatsapp', 'instagram'].every(channel => offer.channels.includes(channel));
+}
+
+function CreditPricing({ page }) {
+  const [offer, setOffer] = useState(null);
+  const [status, setStatus] = useState('loading');
+  const [attempt, retry] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => {
+      controller.abort();
+      setStatus('unavailable');
+    }, 8000);
+    const url = new URL('/api/checkout-plans', import.meta.env.VITE_API_BASE_URL);
+    url.searchParams.set('offer', creditOfferVersion);
+    fetch(url, { signal: controller.signal, cache: 'no-store' })
+      .then(response => {
+        if (!response.ok) throw new Error('checkout_unavailable');
+        return response.json();
+      })
+      .then(({ offer }) => {
+        if (controller.signal.aborted) return;
+        if (!matchedCreditOffer(offer)) throw new Error('checkout_unavailable');
+        setOffer(offer);
+        setStatus('ready');
+      })
+      .catch(() => { if (!controller.signal.aborted) setStatus('unavailable'); })
+      .finally(() => clearTimeout(timeout));
+    return () => { clearTimeout(timeout); controller.abort(); };
+  }, [attempt]);
+
+  const price = status === 'ready' && new Intl.NumberFormat('en-IN', {
+    style: 'currency', currency: offer.currency, minimumFractionDigits: offer.amountMinor % 100 === 0 ? 0 : 2
+  }).format(offer.amountMinor / 100);
+  return <section id="pricing" className={`experience-section pricing-section ${page ? 'pricing-section--page' : ''}`}>
+    <div className="container-shell">
+      <SectionIntro heading={page ? 'h1' : 'h2'} label="PRICING" title={<>One plan. <em>Every channel.</em></>}
+        description="Use Teviq AI on your website, WhatsApp and Instagram from one workspace." />
+      <div className="credit-pricing-layout">
+        <Reveal className="new-price-card credit-pricing-card">
+          <h3>Teviq</h3>
+          <div className="plan-channel-badges" aria-label="Included channels">
+            {channelBadges.map(({ label, style, Icon }) => <div key={label} className={`plan-channel-badge badge-${style}`}>
+              <span className="channel-badge-symbol" aria-hidden="true">{Icon ? <Icon /> : <b>www</b>}</span><span>{label}</span>
+            </div>)}
+          </div>
+          {status === 'ready' ? <>
+            <p className="plan-amount">{price}<span>/ month</span></p>
+            <p className="credit-pricing-allowance">{offer.monthlyCredits.toLocaleString('en-IN')} AI credits per paid cycle</p>
+            <ul>
+              <li><FiCheck />Unified inbox with human takeover</li>
+              <li><FiCheck />AI answers from your business knowledge</li>
+              <li><FiCheck />Usage and billing controls</li>
+            </ul>
+            <a href={new URL('/billing?plan=teviq', import.meta.env.VITE_DASHBOARD_URL).href}
+              className="button-violet">Start your 3-day trial <FiArrowUpRight /></a>
+            <p className="credit-pricing-note">Test checkout is available to eligible staging workspaces.</p>
+          </> : <div className="credit-pricing-status">
+            <p role="status">{status === 'loading' ? 'Checking current pricing…' : 'Pricing is temporarily unavailable.'}</p>
+            {status === 'unavailable' && <button type="button" onClick={() => {
+              setStatus('loading');
+              retry(value => value + 1);
+            }} className="button-outline">Retry pricing</button>}
+          </div>}
+        </Reveal>
+        <Reveal className="credit-pricing-details">
+          <h3>How credits work</h3>
+          <p>Credits are used when Teviq AI handles customer conversations. Longer or more complex conversations may use more credits.</p>
+          {status === 'ready' && <p>That’s about {(offer.monthlyCredits / 10).toLocaleString('en-IN', { maximumFractionDigits: 0 })}–{(offer.monthlyCredits / 5).toLocaleString('en-IN', { maximumFractionDigits: 0 })} standard conversations per paid cycle, depending on usage.</p>}
+          <h3>Need more credits?</h3>
+          <p>Use Manual Recharge to add credits. You’ll see applicable taxes and the total before paying. Auto Recharge is currently unavailable.</p>
+          <p>WhatsApp message charges may be separate. <Link to="/policies/pricing-and-plans">View plan terms <FiArrowUpRight aria-hidden="true" /></Link></p>
+        </Reveal>
+      </div>
+    </div>
+  </section>;
+}
+
 function catalogMatchesDisplayedPlans(catalog) {
   return pricingPlans.every(plan => {
     const live = catalog[plan.name];
@@ -28,6 +113,10 @@ function catalogMatchesDisplayedPlans(catalog) {
   });
 }
 export default function Pricing({ page = false }) {
+  return creditPricingPreview() ? <CreditPricing page={page} /> : <LegacyPricing page={page} />;
+}
+
+function LegacyPricing({ page }) {
   const [selected, setSelected] = useState(2);
   const [currentPrices, setCurrentPrices] = useState(null);
   const [priceUnavailable, setPriceUnavailable] = useState(false);

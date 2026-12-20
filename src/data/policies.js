@@ -1,4 +1,4 @@
-import { billingTestAvailable } from '../lib/billingTest';
+import { billingTestAvailable, creditPricingPreview } from '../lib/billingTest';
 
 const autopayPreview = billingTestAvailable();
 export const policyLastUpdated = autopayPreview ? '13 November 2026' : '1 November 2026';
@@ -76,11 +76,20 @@ export const policyBySlug = Object.fromEntries(
 
 // Preview copy becomes public only alongside the tested subscription deployment.
 if (autopayPreview) {
+  const creditOffer = creditPricingPreview();
   const trial = 'Test subscription flow: the first monthly charge is scheduled 78 hours after setup, during day four. AI trial access opens only after the provider confirms autopay authorization. Authorization must complete within six hours so at least 72 usable hours remain. If it is late, the old mandate must close before a new one is authorized. The dashboard shows the charge date and amount; any authorization charge is shown at checkout. Trial usage limits apply.';
-  const cancellation = 'Cancel autopay from Plans & payment before the displayed trial deadline if you do not want the first subscription charge. Cancellation must be confirmed by the gateway. Your remaining trial or already-paid access keeps its original expiry. If cancellation is pending or a debit has already begun, contact support; clicking Cancel does not reverse an existing payment.';
+  const cancellation = creditOffer
+    ? 'To stop the first monthly charge, request cancellation in Plans & payment before the scheduled charge. Trial access ends once Razorpay confirms cancellation. If you have a verified paid period, you keep access through its end. Contact support if cancellation is pending or a debit has begun.'
+    : 'Cancel autopay from Plans & payment before the displayed trial deadline if you do not want the first subscription charge. Cancellation must be confirmed by the gateway. Your remaining trial or already-paid access keeps its original expiry. If cancellation is pending or a debit has already begun, contact support; clicking Cancel does not reverse an existing payment.';
   for (const policy of publicPolicies) {
     if (policy.slug === 'subscription-cancellation') policy.paragraphs = [cancellation];
     if (policy.slug === 'refund-policy') policy.paragraphs = [trial, 'Contact support for failed setup, duplicate charges or a charge after a cancellation request. These require payment review; no automatic refund is promised by this test flow.'];
-    if (policy.slug === 'pricing-and-plans') policy.paragraphs = [policy.paragraphs[0], trial, cancellation];
+    if (policy.slug === 'pricing-and-plans') {
+      if (creditOffer) policy.summary = 'The Teviq subscription, credit allowance, and trial terms.';
+      const plan = creditOffer
+        ? 'The Teviq test subscription includes Website, WhatsApp and Instagram. The pricing page shows the current monthly price and included credits. Manual Recharge shows applicable taxes and the full total before payment. WhatsApp message charges may be separate.'
+        : policy.paragraphs[0];
+      policy.paragraphs = [plan, trial, cancellation];
+    }
   }
 }

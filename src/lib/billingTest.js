@@ -11,3 +11,7 @@ export function billingTestAvailable() {
     Boolean(import.meta.env.VITE_TEST_SITE_URL) &&
     window.location.origin === new URL(import.meta.env.VITE_TEST_SITE_URL).origin;
 }
+
+export function creditPricingPreview() {
+  return billingTestAvailable() && import.meta.env.VITE_CREDIT_PRICING_TEST_ENABLED === 'true';
+}

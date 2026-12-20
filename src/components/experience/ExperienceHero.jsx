@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { FiArrowUpRight, FiPlay } from 'react-icons/fi';
 import { Link } from '../../lib/router';
+import { creditPricingPreview } from '../../lib/billingTest';
 import ProductExperience from './ProductExperience';
 import { smoothEase } from './Reveal';
 
@@ -25,7 +26,9 @@ export default function ExperienceHero() {
           <Link to="/book-demo" className="button-ink">Book a free demo <FiArrowUpRight /></Link>
           <Link to="/live-demo" className="button-text"><span className="play-circle"><FiPlay /></span> Explore demo previews</Link>
         </motion.div>
-        <div className="hero-footnote">Your knowledge. Your channels. Your team in control.<br />Plans from ₹999 / month</div>
+        <div className="hero-footnote">{creditPricingPreview()
+          ? <Link to="/pricing">See monthly pricing <FiArrowUpRight aria-hidden="true" /></Link>
+          : <>Your knowledge. Your channels. Your team in control.<br />Plans from ₹999 / month</>}</div>
         </div>
         <div className={`hero-art ${reduceMotion ? 'is-motion-paused' : ''}`} aria-hidden="true">
           <img src="/hero-human-ai-network.jpg" alt="" width="1660" height="948" fetchpriority="high" decoding="async" />

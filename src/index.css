@@ -225,6 +225,19 @@ h1 em,h2 em,.social-artwork em{font-family:'Instrument Serif',Georgia,serif;font
 .plan-features-heading{font-size:12px;letter-spacing:.14em;color:#ac95bb;border-top:1px solid #e5daec;margin-top:25px;padding-top:24px}
 .new-price-card ul{margin-top:17px;display:flex;flex-direction:column;gap:13px}.new-price-card li{font-size:16px;color:#95809f;display:flex;align-items:flex-start;gap:9px;line-height:1.6}.new-price-card li>svg{color:#a68bb9;width:13px;height:13px;flex-shrink:0;margin-top:2px}
 .pricing-notes{text-align:center;margin-top:30px;font-size:14px;color:#a495aa;line-height:1.9}.pricing-notes>p:first-child{color:#9983aa;margin-bottom:5px}.pricing-notes a{display:inline-flex;align-items:center;gap:3px;color:#9373ac;text-decoration:underline;text-underline-offset:3px}
+.credit-pricing-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.25rem,5vw,4rem);margin-top:2rem}
+.credit-pricing-card .plan-channel-badges{margin:1rem 0 0;min-height:0}
+.credit-pricing-card .button-violet,.credit-pricing-status .button-outline{margin-top:1.25rem}
+.credit-pricing-allowance,.credit-pricing-note,.credit-pricing-status{margin-top:.75rem;color:#51415d;line-height:1.55}
+.credit-pricing-allowance{font-weight:650}
+.credit-pricing-note{font-size:.875rem}
+.credit-pricing-details{align-self:center;color:#51415d;font-size:1rem;line-height:1.7}
+.credit-pricing-details h3{color:#251b2c;font-size:1.25rem;font-weight:700;margin-bottom:.4rem}
+.credit-pricing-details p+h3{margin-top:1.35rem}
+.credit-pricing-details p+p{margin-top:.65rem}
+.credit-pricing-details a{color:#633d82;text-decoration:underline;text-underline-offset:3px}
+.credit-pricing-details a svg{display:inline;width:1em}
+@media(max-width:760px){.credit-pricing-layout{grid-template-columns:minmax(0,1fr)}}
 .pricing-section--page{padding-top:160px}
 .faq-section{border-top:1px solid var(--line)}
 .faq-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:100px}
