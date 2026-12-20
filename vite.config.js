@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
+import { isIsolatedSiteMode, isolatePreviewHtml } from './scripts/buildMode.mjs';
 
 const productionOrigins = new Set([
   "https://teviq.in",
@@ -27,5 +28,12 @@ export default defineConfig(({ mode }) => {
       throw new Error('Billing test site requires distinct isolated HTTPS site, API and dashboard URLs.');
     }
   }
-  return { plugins: [react()] };
+  const plugins = [react()];
+  if (isIsolatedSiteMode(mode)) {
+    plugins.push({
+      name: 'teviq-isolated-site-html',
+      transformIndexHtml: { order: 'pre', handler: isolatePreviewHtml },
+    });
+  }
+  return { plugins };
 });

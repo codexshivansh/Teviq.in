@@ -7,5 +7,14 @@ export function selectBuildMode(env) {
     throw new Error('Billing test flag requires the staging Vercel preview branch.');
   }
 
-  return testFlag ? 'billing-test' : 'production';
+  return testFlag ? 'billing-test' : isStagingPreview ? 'staging-preview' : 'production';
+}
+
+export function isIsolatedSiteMode(mode) {
+  return mode === 'billing-test' || mode === 'staging-preview';
+}
+
+export function isolatePreviewHtml(html) {
+  return html.replace(/<!-- live-integration -->[\s\S]*?<!-- \/live-integration -->/g, '')
+    .replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex, nofollow" />');
 }

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { FiArrowUpRight, FiCheck, FiInstagram } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import { Link } from '../lib/router';
-import { billingTestAvailable } from '../lib/billingTest';
+import { billingTestAvailable, isStagingSite } from '../lib/billingTest';
 import { pricingPlans } from '../data/content';
 import Reveal from './experience/Reveal';
 import { SectionIntro } from './experience/ExperienceSections';
@@ -32,6 +32,10 @@ export default function Pricing({ page = false }) {
   const [currentPrices, setCurrentPrices] = useState(null);
   const [priceUnavailable, setPriceUnavailable] = useState(false);
   useEffect(() => {
+    if (isStagingSite() && !billingTestAvailable()) {
+      setPriceUnavailable(true);
+      return;
+    }
     const controller = new AbortController();
     const timeout = setTimeout(() => { setPriceUnavailable(true); controller.abort(); }, 8000);
     const script = document.querySelector('script[data-brand-id="teviq"][data-api-url]');
@@ -41,7 +45,10 @@ export default function Pricing({ page = false }) {
       .then(response => response.ok ? response.json() : Promise.reject(new Error('catalog_unavailable')))
       .then(data => {
         if (controller.signal.aborted) return;
-        const prices = Object.fromEntries((data.plans || []).map(plan => [plan.name, plan]));
+        if (!Array.isArray(data.plans) || (isStagingSite() && data.plans.length !== pricingPlans.length)) {
+          throw new Error('catalog_mismatch');
+        }
+        const prices = Object.fromEntries(data.plans.map(plan => [plan.name, plan]));
         if (!catalogMatchesDisplayedPlans(prices)) throw new Error('catalog_mismatch');
         setCurrentPrices(prices);
       })
@@ -61,7 +68,14 @@ export default function Pricing({ page = false }) {
         <div className="plan-channel-badges" aria-label={`${plan.name} channels`}>
           {plan.channels.map((channel,i) => { const { label, style, Icon }=channelBadges[i]; return <div key={channel} className={`plan-channel-badge badge-${style}`}><span className="channel-badge-symbol" aria-hidden="true">{Icon ? <Icon /> : <b>www</b>}</span><span>{label}</span></div>; })}
         </div>
-        {billingTestAvailable() ? <a href={`${import.meta.env.VITE_DASHBOARD_URL}/billing?plan=${plan.name.toLowerCase()}`} className={selected === index ? 'button-violet' : 'button-outline'}>Try {plan.name} checkout <FiArrowUpRight /></a> : <Link to="/book-demo" className={selected === index ? 'button-violet' : 'button-outline'}>Choose {plan.name} <FiArrowUpRight /></Link>}
+        {isStagingSite() ? (
+          billingTestAvailable() && currentPrices?.[plan.name]
+            ? <a href={new URL(`/billing?plan=${plan.name.toLowerCase()}`, import.meta.env.VITE_DASHBOARD_URL).href}
+                className={selected === index ? 'button-violet' : 'button-outline'}>Try {plan.name} checkout <FiArrowUpRight /></a>
+            : <button type="button" className="button-outline" disabled>
+                {billingTestAvailable() && !priceUnavailable ? 'Checking checkout' : 'Checkout unavailable'}
+              </button>
+        ) : <Link to="/book-demo" className={selected === index ? 'button-violet' : 'button-outline'}>Choose {plan.name} <FiArrowUpRight /></Link>}
         <div className="plan-features-heading">WHAT'S INCLUDED</div><ul>{plan.features.map(feature => <li key={feature}><FiCheck />{feature}</li>)}</ul>
       </Reveal>)}</div>
       <Reveal className="pricing-notes"><p>Current catalog prices · Per store · Billed monthly</p><p>Applicable WhatsApp message charges may be separate from your Teviq plan. <Link to="/policies/pricing-and-plans">View plan terms <FiArrowUpRight /></Link></p></Reveal>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
 import { BrowserRouter, Route, Routes, useLocation } from './lib/router';
+import { isStagingSite } from './lib/billingTest';
 import { seoByPath, siteUrl } from './data/content';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -24,7 +25,7 @@ function App() {
     <MotionConfig reducedMotion="user"><BrowserRouter>
       <ScrollToTop />
       <SiteShell />
-      <Analytics />
+      {!isStagingSite() && <Analytics />}
     </BrowserRouter></MotionConfig>
   );
 }
@@ -73,9 +74,13 @@ function SiteShell() {
         <Route path="/" element={<HomePage openFaq={openFaq} setOpenFaq={setOpenFaq} />} />
         <Route path="/product" element={<ProductPage />} />
         <Route path="/pricing" element={<PricingPage />} />
-        <Route path="/book-demo" element={<BookDemoPage />} />
+        <Route path="/book-demo" element={isStagingSite()
+          ? <PlaceholderPage eyebrow="STAGING" title="Demo booking unavailable" subtitle="Staging is set up for subscription checkout testing." />
+          : <BookDemoPage />} />
         <Route path="/case-studies" element={<CaseStudiesPage />} />
-        <Route path="/live-demo" element={<LiveDemoPage />} />
+        <Route path="/live-demo" element={isStagingSite()
+          ? <PlaceholderPage eyebrow="STAGING" title="Storefront demos unavailable" subtitle="Staging is set up for subscription checkout testing." />
+          : <LiveDemoPage />} />
         <Route path="/policies" element={<PoliciesPage />} />
         <Route path="/policies/:policySlug" element={<PolicyPage />} />
         <Route path="/privacy" element={<PolicyPage policySlug="privacy" />} />
@@ -85,7 +90,7 @@ function SiteShell() {
         <Route path="/help" element={<PlaceholderPage eyebrow="HELP CENTER" title="Teviq Help Center" subtitle="Setup guides, product support, and implementation resources are coming soon." />} />
       </Routes>
       <Footer />
-      <ChatGreetingBubble />
+      {!isStagingSite() && <ChatGreetingBubble />}
     </div>
   );
 }

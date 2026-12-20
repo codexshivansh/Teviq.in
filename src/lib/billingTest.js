@@ -1,5 +1,11 @@
+import { isIsolatedSiteMode } from '../../scripts/buildMode.mjs';
+
+export function isStagingSite() {
+  return isIsolatedSiteMode(import.meta.env.MODE);
+}
+
 export function billingTestAvailable() {
-  return import.meta.env.MODE !== 'production' &&
+  return import.meta.env.MODE === 'billing-test' &&
     import.meta.env.VITE_BILLING_TEST_ENABLED === 'true' &&
     typeof window !== 'undefined' &&
     Boolean(import.meta.env.VITE_TEST_SITE_URL) &&
