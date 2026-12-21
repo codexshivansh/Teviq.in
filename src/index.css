@@ -231,6 +231,9 @@ h1 em,h2 em,.social-artwork em{font-family:'Instrument Serif',Georgia,serif;font
 .credit-pricing-allowance,.credit-pricing-note,.credit-pricing-status{margin-top:.75rem;color:#51415d;line-height:1.55}
 .credit-pricing-allowance{font-weight:650}
 .credit-pricing-note{font-size:.875rem}
+.credit-trial-terms{margin-top:1.25rem;padding:1rem;border:1px solid #e5dfeb;border-radius:.75rem;color:#51415d;font-size:.875rem;line-height:1.55}
+.credit-trial-terms h4{margin-bottom:.45rem;color:#251b2c;font-size:1rem;font-weight:700}
+.credit-trial-terms p+p{margin-top:.55rem}
 .credit-pricing-details{align-self:center;color:#51415d;font-size:1rem;line-height:1.7}
 .credit-pricing-details h3{color:#251b2c;font-size:1.25rem;font-weight:700;margin-bottom:.4rem}
 .credit-pricing-details p+h3{margin-top:1.35rem}

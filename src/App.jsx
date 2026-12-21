@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
 import { BrowserRouter, Route, Routes, useLocation } from './lib/router';
-import { isStagingSite } from './lib/billingTest';
+import { creditPricingPreview, isStagingSite } from './lib/billingTest';
 import { seoByPath, siteUrl } from './data/content';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -19,6 +19,17 @@ import LegalPage from './pages/LegalPage';
 import PoliciesPage from './pages/PoliciesPage';
 import PolicyPage from './pages/PolicyPage';
 import DataDeletionPage from './pages/DataDeletionPage';
+
+const creditPricingMetadata = {
+  '/pricing': {
+    title: 'Teviq Credit Subscription Preview',
+    description: 'Preview the Teviq subscription for website, WhatsApp and Instagram, including AI credits, Manual Recharge and AutoPay trial terms.'
+  },
+  '/policies/pricing-and-plans': {
+    title: 'Teviq Credit Subscription Terms Preview',
+    description: 'Review the staging subscription, credit allowance, AutoPay trial and Manual Recharge terms.'
+  }
+};
 
 function App() {
   return (
@@ -41,7 +52,7 @@ function SiteShell() {
   }, [isMenuOpen]);
 
   useEffect(() => {
-    const seo = seoByPath[pathname] || seoByPath['/'];
+    const seo = (creditPricingPreview() && creditPricingMetadata[pathname]) || seoByPath[pathname] || seoByPath['/'];
     const canonicalUrl = `${siteUrl}${pathname === '/' ? '/' : pathname}`;
     const setMeta = (selector, attribute, value) => {
       const element = document.head.querySelector(selector);

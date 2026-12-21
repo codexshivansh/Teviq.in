@@ -20,11 +20,16 @@ const channelFeature = {
 const creditOfferVersion = 'credit-subscription-inr-v1';
 
 function matchedCreditOffer(offer) {
+  const terms = offer?.trial;
   return offer?.version === creditOfferVersion && offer.name === 'Teviq' && offer.currency === 'INR' &&
     offer.interval === 'month' && Number.isSafeInteger(offer.amountMinor) && offer.amountMinor > 0 &&
     Number.isSafeInteger(offer.monthlyCredits) && offer.monthlyCredits > 0 && offer.trialDays === 3 &&
     Array.isArray(offer.channels) && offer.channels.length === 3 &&
-    ['widget', 'whatsapp', 'instagram'].every(channel => offer.channels.includes(channel));
+    ['widget', 'whatsapp', 'instagram'].every(channel => offer.channels.includes(channel)) &&
+    terms?.requiresAutopay === true && terms.accessHours === offer.trialDays * 24 &&
+    Number.isSafeInteger(terms.authorizationWindowHours) && terms.authorizationWindowHours > 0 &&
+    Number.isSafeInteger(terms.firstChargeAfterSetupHours) &&
+    terms.firstChargeAfterSetupHours === terms.accessHours + terms.authorizationWindowHours;
 }
 
 function CreditPricing({ page }) {
@@ -78,8 +83,14 @@ function CreditPricing({ page }) {
               <li><FiCheck />AI answers from your business knowledge</li>
               <li><FiCheck />Usage and billing controls</li>
             </ul>
+            <div className="credit-trial-terms">
+              <h4>Before you start the trial</h4>
+              <p>Authorize AutoPay within {offer.trial.authorizationWindowHours} hours of setup to get {offer.trial.accessHours} hours of AI trial access.</p>
+              <p>The first {price} monthly charge is scheduled {offer.trial.firstChargeAfterSetupHours} hours after setup. Review any authorization charge and applicable taxes at checkout.</p>
+              <p>To stop the first charge, request cancellation in Plans &amp; payment before it is due and wait for provider confirmation.</p>
+            </div>
             <a href={new URL('/billing?plan=teviq', import.meta.env.VITE_DASHBOARD_URL).href}
-              className="button-violet">Start your 3-day trial <FiArrowUpRight /></a>
+              className="button-violet">Start your {offer.trialDays}-day trial <FiArrowUpRight aria-hidden="true" /></a>
             <p className="credit-pricing-note">Test checkout is available to eligible staging workspaces.</p>
           </> : <div className="credit-pricing-status">
             <p role="status">{status === 'loading' ? 'Checking current pricing…' : 'Pricing is temporarily unavailable.'}</p>

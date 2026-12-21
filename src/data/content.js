@@ -23,7 +23,7 @@ import {
   FiTrendingUp,
   FiZap,
 } from 'react-icons/fi';
-import { billingTestAvailable } from '../lib/billingTest';
+import { billingTestAvailable, creditPricingPreview } from '../lib/billingTest';
 
 export const navLinks = [
   { label: 'Product', href: '/product' },
@@ -426,7 +426,9 @@ export const steps = [
 export const faqs = [
   ...(billingTestAvailable() ? [{
     question: 'How do the trial and autopay work?',
-    answer: 'In the test subscription flow, the first monthly charge is scheduled 78 hours after setup, during day four. Authorize autopay within six hours to receive at least 72 hours of AI trial access. If authorization is too late, Teviq closes that mandate and asks you to approve a new one. Check the exact charge date, any authorization amount, and plan price in checkout. Cancel through Plans & payment before the first charge and wait for provider confirmation.'
+    answer: creditPricingPreview()
+      ? 'AutoPay authorization starts your AI trial. The pricing page shows the authorization window and when your first monthly charge is scheduled. Check the exact charge date, any authorization amount, and plan price in checkout. To stop the first charge, request cancellation before it is due and wait for provider confirmation.'
+      : 'In the test subscription flow, the first monthly charge is scheduled 78 hours after setup, during day four. Authorize autopay within six hours to receive at least 72 hours of AI trial access. If authorization is too late, Teviq closes that mandate and asks you to approve a new one. Check the exact charge date, any authorization amount, and plan price in checkout. Cancel through Plans & payment before the first charge and wait for provider confirmation.'
   }] : []),
   {
     question: 'Is Teviq for B2B or D2C businesses?',
@@ -434,8 +436,14 @@ export const faqs = [
   },
   {
     question: 'Which channels does Teviq support today?',
-    answer: 'Teviq supports website chat, WhatsApp Business, and Instagram DMs. Which channels are included depends on your plan; channels are connected during onboarding. Email is not currently listed as a supported channel.',
+    answer: creditPricingPreview()
+      ? 'The Teviq test subscription includes website chat, WhatsApp Business and Instagram DMs. Connect each channel during onboarding. WhatsApp message charges may be separate.'
+      : 'Teviq supports website chat, WhatsApp Business, and Instagram DMs. Which channels are included depends on your plan; channels are connected during onboarding. Email is not currently listed as a supported channel.',
   },
+  ...(creditPricingPreview() ? [{
+    question: 'What happens if I run low on AI credits?',
+    answer: 'Eligible workspaces can use Manual Recharge in Plans & payment. Review the credit quantity, taxes and total before paying. If credits run out, your team can still open the inbox and reply where it has channel access. Auto Recharge is currently unavailable.'
+  }] : []),
   {
     question: 'Do I need technical knowledge to set up Teviq?',
     answer: 'No. We help pilot brands with setup, widget installation, WhatsApp connection and knowledge configuration. You mainly share policies, FAQs and support rules.',
