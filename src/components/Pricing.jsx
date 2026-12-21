@@ -85,9 +85,9 @@ function CreditPricing({ page }) {
             </ul>
             <div className="credit-trial-terms">
               <h4>Before you start the trial</h4>
-              <p>Authorize AutoPay within {offer.trial.authorizationWindowHours} hours of setup to get {offer.trial.accessHours} hours of AI trial access.</p>
+              <p>Authorize AutoPay within {offer.trial.authorizationWindowHours} hours of setup to get at least {offer.trial.accessHours} hours of AI trial access.</p>
               <p>The first {price} monthly charge is scheduled {offer.trial.firstChargeAfterSetupHours} hours after setup. Review any authorization charge and applicable taxes at checkout.</p>
-              <p>To stop the first charge, request cancellation in Plans &amp; payment before it is due and wait for provider confirmation.</p>
+              <p>You can request cancellation in Plans &amp; payment. Razorpay must confirm it before the first charge is due to stop that charge.</p>
             </div>
             <a href={new URL('/billing?plan=teviq', import.meta.env.VITE_DASHBOARD_URL).href}
               className="button-violet">Start your {offer.trialDays}-day trial <FiArrowUpRight aria-hidden="true" /></a>
