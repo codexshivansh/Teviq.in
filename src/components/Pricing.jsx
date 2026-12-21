@@ -4,6 +4,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 import { Link } from '../lib/router';
 import { billingTestAvailable, creditPricingPreview, isStagingSite } from '../lib/billingTest';
 import { pricingPlans } from '../data/content';
+import RegionalCreditPricing from './RegionalCreditPricing';
 import Reveal from './experience/Reveal';
 import { SectionIntro } from './experience/ExperienceSections';
 
@@ -124,7 +125,9 @@ function catalogMatchesDisplayedPlans(catalog) {
   });
 }
 export default function Pricing({ page = false }) {
-  return creditPricingPreview() ? <CreditPricing page={page} /> : <LegacyPricing page={page} />;
+  if (!creditPricingPreview()) return <LegacyPricing page={page} />;
+  if (import.meta.env.VITE_REGIONAL_CREDIT_PRICING_TEST_ENABLED === 'true') return <RegionalCreditPricing page={page} />;
+  return <CreditPricing page={page} />;
 }
 
 function LegacyPricing({ page }) {
