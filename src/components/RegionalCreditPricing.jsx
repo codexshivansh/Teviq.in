@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FiCheck } from 'react-icons/fi';
+import { Link } from '../lib/router';
 import { formatRegionalPrice, pricingMarkets, readRegionalCreditPreview, regionalCreditPreviewVersion } from '../lib/regionalCreditPricing';
 import Reveal from './experience/Reveal';
 import { SectionIntro } from './experience/ExperienceSections';
@@ -59,13 +60,14 @@ export default function RegionalCreditPricing({ page }) {
             <ul className="regional-pricing-channels">
               {['Website', 'WhatsApp', 'Instagram'].map(channel => <li key={channel}><FiCheck aria-hidden="true" />{channel}</li>)}
             </ul>
-            <p>Applicable taxes and WhatsApp message charges may be separate.</p>
+            <p>One credit represents 1,000 tokens. Applicable taxes and external messaging charges may be separate.</p>
           </div>
           <div>
             <h3>Trial and first payment</h3>
-            <p>If eligible, authorize AutoPay within {catalog.trial.authorizationWindowHours} hours of setup for at least {catalog.trial.accessHours} hours of AI trial access. The first monthly charge is scheduled {catalog.trial.firstChargeAfterSetupHours} hours after setup.</p>
+            <p>Eligible verified businesses authorize AutoPay within {catalog.trial.authorizationWindowHours} hours of setup for at least {catalog.trial.accessHours} hours of AI trial access. The first monthly charge is scheduled {catalog.trial.firstChargeAfterSetupHours} hours after setup.</p>
           </div>
         </div>
+        <Link to="/policies/pricing-and-plans" className="button-text">Read pricing and plan terms</Link>
       </> : <div className="credit-pricing-status regional-pricing-status">
         <p role="status">{unavailable ? 'Regional pricing is temporarily unavailable.' : 'Checking regional pricing…'}</p>
         {unavailable && <button type="button" className="button-outline" onClick={() => {

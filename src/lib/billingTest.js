@@ -15,3 +15,7 @@ export function billingTestAvailable() {
 export function creditPricingPreview() {
   return billingTestAvailable() && import.meta.env.VITE_CREDIT_PRICING_TEST_ENABLED === 'true';
 }
+
+export function regionalCreditPricingPreview() {
+  return creditPricingPreview() && import.meta.env.VITE_REGIONAL_CREDIT_PRICING_TEST_ENABLED === 'true';
+}
