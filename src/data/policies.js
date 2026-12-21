@@ -1,4 +1,4 @@
-import { billingTestAvailable, creditPricingPreview } from '../lib/billingTest';
+import { billingTestAvailable, creditPricingPreview, regionalCreditPricingPreview } from '../lib/billingTest';
 
 const autopayPreview = billingTestAvailable();
 export const policyLastUpdated = autopayPreview ? '13 November 2026' : '1 November 2026';
@@ -89,7 +89,13 @@ if (autopayPreview) {
       const plan = creditOffer
         ? 'The Teviq test subscription includes Website, WhatsApp and Instagram. The pricing page shows the current monthly price and included credits. Manual Recharge shows applicable taxes and the full total before payment. WhatsApp message charges may be separate.'
         : policy.paragraphs[0];
-      policy.paragraphs = [plan, trial, cancellation];
+      policy.paragraphs = regionalCreditPricingPreview()
+        ? [
+          'The regional preview shows one subscription for India and supported international markets. Both include Website, WhatsApp and Instagram. One credit represents 1,000 tokens. Applicable taxes and external messaging charges may apply.',
+          'Eligible verified businesses authorize AutoPay within six hours of setup for at least 72 hours of AI trial access. The first monthly charge is scheduled 78 hours after setup.',
+          'You can compare monthly prices and additional credit rates on the pricing page. Checkout, trial setup and regional recharge are unavailable in the preview. Existing subscriptions retain their original terms.',
+        ]
+        : [plan, trial, cancellation];
     }
   }
 }

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { FiArrowUpRight, FiCheck, FiInstagram } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import { Link } from '../lib/router';
-import { billingTestAvailable, creditPricingPreview, isStagingSite } from '../lib/billingTest';
+import { billingTestAvailable, creditPricingPreview, isStagingSite, regionalCreditPricingPreview } from '../lib/billingTest';
 import { pricingPlans } from '../data/content';
 import RegionalCreditPricing from './RegionalCreditPricing';
 import Reveal from './experience/Reveal';
@@ -126,7 +126,7 @@ function catalogMatchesDisplayedPlans(catalog) {
 }
 export default function Pricing({ page = false }) {
   if (!creditPricingPreview()) return <LegacyPricing page={page} />;
-  if (import.meta.env.VITE_REGIONAL_CREDIT_PRICING_TEST_ENABLED === 'true') return <RegionalCreditPricing page={page} />;
+  if (regionalCreditPricingPreview()) return <RegionalCreditPricing page={page} />;
   return <CreditPricing page={page} />;
 }
 
