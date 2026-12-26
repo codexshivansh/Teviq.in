@@ -1,9 +1,10 @@
 [data-teviq-site-mascot] {
   --teviq-mascot-art: url('./assets/teviq-mascot.webp');
+  --teviq-mascot-float-timing: 2.4s ease-in-out -180ms infinite;
 }
 
 body[data-teviq-site-mascot] .teviq-chat-button {
-  --mascot-size: 80px;
+  --mascot-size: 68px;
   width: var(--mascot-size);
   height: var(--mascot-size);
   background: radial-gradient(ellipse, #220c4638 0%, transparent 72%) center calc(100% - 1px) / 58% 14% no-repeat;
@@ -71,26 +72,26 @@ body[data-teviq-site-mascot] .teviq-chat-message-row.bot::before {
 }
 
 body[data-teviq-site-mascot] .teviq-site-chat-greeting {
-  bottom: calc(112px + env(safe-area-inset-bottom));
+  bottom: calc(100px + env(safe-area-inset-bottom));
 }
 
 @media (max-width: 640px) {
-  body[data-teviq-site-mascot] .teviq-chat-button { --mascot-size: 64px; }
-  body[data-teviq-site-mascot] .teviq-site-chat-greeting { bottom: calc(92px + env(safe-area-inset-bottom)); }
+  body[data-teviq-site-mascot] .teviq-chat-button { --mascot-size: 54px; }
+  body[data-teviq-site-mascot] .teviq-site-chat-greeting { bottom: calc(82px + env(safe-area-inset-bottom)); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   body[data-teviq-site-mascot] .teviq-chat-button {
-    animation: teviq-mascot-shadow 4.8s ease-in-out infinite;
+    animation: teviq-mascot-shadow var(--teviq-mascot-float-timing);
   }
 
   body[data-teviq-site-mascot] .teviq-chat-button::before,
   body[data-teviq-site-mascot] .teviq-chat-button::after {
-    animation: teviq-mascot-float 4.8s ease-in-out infinite;
+    animation: teviq-mascot-float var(--teviq-mascot-float-timing);
   }
 
   body[data-teviq-site-mascot] .teviq-chat-button::after {
-    animation: teviq-mascot-float 4.8s ease-in-out infinite, teviq-mascot-blink 13s ease-in-out infinite;
+    animation: teviq-mascot-float var(--teviq-mascot-float-timing), teviq-mascot-blink 13s ease-in-out infinite;
   }
 
   body[data-teviq-site-mascot] .teviq-chat-window.is-open + .teviq-chat-button,
@@ -105,8 +106,8 @@ body[data-teviq-site-mascot] .teviq-site-chat-greeting {
 }
 
 @keyframes teviq-mascot-float {
-  0%, 100% { transform: translateY(-2px); }
-  50% { transform: translateY(-7px); }
+  0%, 100% { transform: translateY(-1px); }
+  50% { transform: translateY(-8px); }
 }
 
 @keyframes teviq-mascot-shadow {
