@@ -1,9 +1,22 @@
 {
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/product", "destination": "/index.html" },
+    { "source": "/pricing", "destination": "/index.html" },
+    { "source": "/book-demo", "destination": "/index.html" },
+    { "source": "/case-studies", "destination": "/index.html" },
+    { "source": "/live-demo", "destination": "/index.html" },
+    { "source": "/policies", "destination": "/index.html" },
+    { "source": "/policies/refund-policy", "destination": "/index.html" },
+    { "source": "/policies/subscription-cancellation", "destination": "/index.html" },
+    { "source": "/policies/privacy", "destination": "/index.html" },
+    { "source": "/policies/pricing-and-plans", "destination": "/index.html" },
+    { "source": "/policies/support-response-time", "destination": "/index.html" },
+    { "source": "/policies/setup-and-onboarding", "destination": "/index.html" },
+    { "source": "/privacy", "destination": "/index.html" },
+    { "source": "/data-deletion", "destination": "/index.html" },
+    { "source": "/terms", "destination": "/index.html" },
+    { "source": "/blog", "destination": "/index.html" },
+    { "source": "/help", "destination": "/index.html" }
   ],
   "headers": [
     {
