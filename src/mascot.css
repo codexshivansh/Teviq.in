@@ -1,0 +1,120 @@
+[data-teviq-site-mascot] {
+  --teviq-mascot-art: url('./assets/teviq-mascot.webp');
+}
+
+body[data-teviq-site-mascot] .teviq-chat-button {
+  --mascot-size: 80px;
+  width: var(--mascot-size);
+  height: var(--mascot-size);
+  background: radial-gradient(ellipse, #220c4638 0%, transparent 72%) center calc(100% - 1px) / 58% 14% no-repeat;
+  box-shadow: none;
+  filter: none;
+  will-change: auto;
+}
+
+body[data-teviq-site-mascot] .teviq-chat-button:hover {
+  box-shadow: none;
+  filter: none;
+}
+
+body[data-teviq-site-mascot] .teviq-chat-button::before,
+body[data-teviq-site-mascot] .teviq-chat-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  pointer-events: none;
+}
+
+body[data-teviq-site-mascot] .teviq-chat-button::before {
+  background: var(--teviq-mascot-art) center / contain no-repeat;
+}
+
+body[data-teviq-site-mascot] .teviq-chat-button::after {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 0;
+  /* Coordinates follow the eyes in the square, cropped mascot asset. */
+  background:
+    radial-gradient(ellipse 3% 1% at 36.3% 46.8%, #fff 45%, transparent),
+    radial-gradient(ellipse 3% 1% at 64.3% 46.8%, #fff 45%, transparent),
+    radial-gradient(ellipse 7% 13% at 36.3% 46.8%, #160d27 70%, transparent),
+    radial-gradient(ellipse 7% 13% at 64.3% 46.8%, #160d27 70%, transparent);
+}
+
+body[data-teviq-site-mascot] .teviq-launcher-icon,
+body[data-teviq-site-mascot] .teviq-chat-avatar > :is(svg, img) {
+  display: none;
+}
+
+body[data-teviq-site-mascot] .teviq-chat-window .teviq-chat-avatar {
+  background: var(--teviq-mascot-art) center / contain no-repeat;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+body[data-teviq-site-mascot] .teviq-chat-message-row.bot {
+  position: relative;
+  padding-inline-start: 30px;
+}
+
+body[data-teviq-site-mascot] .teviq-chat-message-row.bot::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 0;
+  width: 24px;
+  height: 24px;
+  background: var(--teviq-mascot-art) center / contain no-repeat;
+}
+
+body[data-teviq-site-mascot] .teviq-site-chat-greeting {
+  bottom: calc(112px + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 640px) {
+  body[data-teviq-site-mascot] .teviq-chat-button { --mascot-size: 64px; }
+  body[data-teviq-site-mascot] .teviq-site-chat-greeting { bottom: calc(92px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-teviq-site-mascot] .teviq-chat-button {
+    animation: teviq-mascot-shadow 4.8s ease-in-out infinite;
+  }
+
+  body[data-teviq-site-mascot] .teviq-chat-button::before,
+  body[data-teviq-site-mascot] .teviq-chat-button::after {
+    animation: teviq-mascot-float 4.8s ease-in-out infinite;
+  }
+
+  body[data-teviq-site-mascot] .teviq-chat-button::after {
+    animation: teviq-mascot-float 4.8s ease-in-out infinite, teviq-mascot-blink 13s ease-in-out infinite;
+  }
+
+  body[data-teviq-site-mascot] .teviq-chat-window.is-open + .teviq-chat-button,
+  body[data-teviq-site-mascot] .teviq-chat-window.is-open + .teviq-chat-button::before,
+  body[data-teviq-site-mascot] .teviq-chat-window.is-open + .teviq-chat-button::after {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-teviq-site-mascot] .teviq-chat-button:is(:hover, :active) { transform: none; }
+}
+
+@keyframes teviq-mascot-float {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes teviq-mascot-shadow {
+  0%, 100% { background-size: 58% 14%; }
+  50% { background-size: 48% 12%; }
+}
+
+@keyframes teviq-mascot-blink {
+  0%, 39%, 40.7%, 100% { opacity: 0; }
+  39.75%, 40% { opacity: 1; }
+}
