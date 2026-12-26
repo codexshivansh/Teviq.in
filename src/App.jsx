@@ -19,6 +19,9 @@ import LegalPage from './pages/LegalPage';
 import PoliciesPage from './pages/PoliciesPage';
 import PolicyPage from './pages/PolicyPage';
 import DataDeletionPage from './pages/DataDeletionPage';
+import { rewrites } from '../vercel.json';
+
+const publicPaths = new Set(['/', ...rewrites.map(({ source }) => source)]);
 
 const creditPricingMetadata = {
   '/pricing': {
@@ -45,13 +48,18 @@ function SiteShell() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const { pathname } = useLocation();
+  const pageExists = publicPaths.has(pathname === '/' ? pathname : pathname.replace(/\/$/, ''));
 
   useEffect(() => {
-    document.body.classList.toggle('overflow-hidden', isMenuOpen);
+    document.body.classList.toggle('overflow-hidden', pageExists && isMenuOpen);
     return () => document.body.classList.remove('overflow-hidden');
-  }, [isMenuOpen]);
+  }, [isMenuOpen, pageExists]);
 
   useEffect(() => {
+    if (!pageExists) {
+      document.title = 'Page not found | Teviq';
+      return;
+    }
     const seo = (creditPricingPreview() && creditPricingMetadata[pathname]) || seoByPath[pathname] || seoByPath['/'];
     const canonicalUrl = `${siteUrl}${pathname === '/' ? '/' : pathname}`;
     const setMeta = (selector, attribute, value) => {
@@ -74,9 +82,21 @@ function SiteShell() {
     setMeta('meta[property="og:url"]', 'content', canonicalUrl);
     setMeta('meta[name="twitter:title"]', 'content', seo.title);
     setMeta('meta[name="twitter:description"]', 'content', seo.description);
-  }, [pathname]);
+  }, [pageExists, pathname]);
 
   const closeMenu = () => setIsMenuOpen(false);
+
+  if (!pageExists) {
+    return (
+      <main className="grid min-h-screen place-items-center bg-white px-6 text-center text-black">
+        <div>
+          <h1 className="text-4xl font-black">Page not found</h1>
+          <p className="mt-4 text-zinc-600">The page may have moved or the address may be incorrect.</p>
+          <a href="/" className="outline-button mt-8">Back to Teviq</a>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <div className="min-h-screen overflow-hidden bg-white font-sans text-black">
