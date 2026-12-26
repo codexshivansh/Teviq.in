@@ -53,7 +53,7 @@ function ChatGreetingBubble() {
 
   return (
     <div
-      className={`fixed bottom-[92px] right-[22px] z-[2147483647] flex max-w-[220px] cursor-pointer items-start gap-2 rounded-2xl border border-zinc-100 bg-white px-4 py-3 shadow-dropdown transition-all duration-[250ms] ease-out ${
+      className={`teviq-site-chat-greeting fixed bottom-[92px] right-[22px] z-[2147483647] flex max-w-[220px] cursor-pointer items-start gap-2 rounded-2xl border border-zinc-100 bg-white px-4 py-3 shadow-dropdown transition-all duration-[250ms] ease-out ${
         visible ? 'translate-y-0 scale-100 opacity-100' : 'pointer-events-none translate-y-2.5 scale-95 opacity-0'
       }`}
       role="button"

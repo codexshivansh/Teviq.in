@@ -1,0 +1,133 @@
+[data-teviq-site-mascot] {
+  --teviq-mascot-art: url('./assets/teviq-mascot.webp');
+  --teviq-mascot-float-timing: 2.4s ease-in-out -180ms infinite;
+}
+
+body[data-teviq-site-mascot] .teviq-chat-button {
+  --mascot-size: 68px;
+  width: var(--mascot-size);
+  height: var(--mascot-size);
+  background: radial-gradient(ellipse, #220c4638 0%, transparent 72%) center calc(100% - 1px) / 58% 14% no-repeat;
+  box-shadow: none;
+  filter: none;
+  will-change: auto;
+}
+
+body[data-teviq-site-mascot] .teviq-chat-button:hover {
+  box-shadow: none;
+  filter: none;
+}
+
+body[data-teviq-site-mascot] .teviq-chat-button::after {
+  display: none;
+}
+
+.teviq-mascot-float,
+.teviq-mascot-face,
+.teviq-mascot-face::before,
+.teviq-mascot-eyes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.teviq-mascot-face,
+.teviq-mascot-eyes {
+  background: var(--teviq-mascot-art) center / contain no-repeat;
+}
+
+.teviq-mascot-face::before {
+  content: '';
+  opacity: 0;
+  /* Cover the original eye pixels only while the cropped eye layer moves. */
+  background:
+    radial-gradient(ellipse 8% 15% at 36.3% 46.8%, #160d27 74%, transparent),
+    radial-gradient(ellipse 8% 15% at 64.3% 46.8%, #160d27 74%, transparent);
+}
+
+.teviq-mascot-eyes {
+  opacity: 0;
+  transform-origin: 50% 46.8%;
+  mask-image:
+    radial-gradient(ellipse 8% 14% at 36.3% 46.8%, #000 70%, transparent),
+    radial-gradient(ellipse 8% 14% at 64.3% 46.8%, #000 70%, transparent);
+}
+
+.teviq-chat-button:is([data-teviq-tracking], [data-teviq-blinking]) .teviq-mascot-face::before,
+.teviq-chat-button:is([data-teviq-tracking], [data-teviq-blinking]) .teviq-mascot-eyes {
+  opacity: 1;
+}
+
+body[data-teviq-site-mascot] .teviq-launcher-icon,
+body[data-teviq-site-mascot] .teviq-chat-avatar > :is(svg, img) {
+  display: none;
+}
+
+body[data-teviq-site-mascot] .teviq-chat-window .teviq-chat-avatar {
+  background: var(--teviq-mascot-art) center / contain no-repeat;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+body[data-teviq-site-mascot] .teviq-chat-message-row.bot {
+  position: relative;
+  padding-inline-start: 30px;
+}
+
+body[data-teviq-site-mascot] .teviq-chat-message-row.bot::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 0;
+  width: 24px;
+  height: 24px;
+  background: var(--teviq-mascot-art) center / contain no-repeat;
+}
+
+body[data-teviq-site-mascot] .teviq-site-chat-greeting {
+  bottom: calc(100px + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 640px) {
+  body[data-teviq-site-mascot] .teviq-chat-button { --mascot-size: 54px; }
+  body[data-teviq-site-mascot] .teviq-site-chat-greeting { bottom: calc(82px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-teviq-site-mascot] .teviq-chat-button {
+    animation: teviq-mascot-shadow var(--teviq-mascot-float-timing);
+  }
+
+  .teviq-mascot-float {
+    animation: teviq-mascot-float var(--teviq-mascot-float-timing);
+  }
+
+  .teviq-mascot-face {
+    transform: perspective(180px) rotateX(var(--mascot-tilt-x, 0deg)) rotateY(var(--mascot-tilt-y, 0deg));
+    transition: transform 220ms ease-out;
+  }
+
+  .teviq-mascot-eyes {
+    translate: var(--mascot-eye-x, 0px) var(--mascot-eye-y, 0px);
+    transition: translate 200ms ease-out;
+  }
+
+  body[data-teviq-site-mascot] .teviq-chat-window.is-open + .teviq-chat-button,
+  body[data-teviq-site-mascot] .teviq-chat-window.is-open + .teviq-chat-button .teviq-mascot-float {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-teviq-site-mascot] .teviq-chat-button:is(:hover, :active) { transform: none; }
+}
+
+@keyframes teviq-mascot-float {
+  0%, 100% { transform: translateY(-1px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes teviq-mascot-shadow {
+  0%, 100% { background-size: 58% 14%; }
+  50% { background-size: 48% 12%; }
+}
