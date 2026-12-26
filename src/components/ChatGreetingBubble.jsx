@@ -27,7 +27,7 @@ function ChatGreetingBubble() {
 
   useEffect(() => {
     if (dismissed) return undefined;
-    const showTimer = setTimeout(() => setVisible(true), 2500);
+    const showTimer = setTimeout(() => setVisible(true), 1000);
     return () => clearTimeout(showTimer);
   }, [dismissed]);
 
