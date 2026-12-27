@@ -7,11 +7,14 @@ import { SectionIntro } from './experience/ExperienceSections';
 
 function RegionalPriceCard({ offer }) {
   const { label, currency, locale } = pricingMarkets[offer.market];
+  const { authorizationWindowHours, minimumAccessHours, maximumAccessHours, firstChargeAfterSetupHours } = offer.trial;
+  const accessHours = minimumAccessHours === maximumAccessHours ? maximumAccessHours : `${minimumAccessHours}–${maximumAccessHours}`;
   return <Reveal className="new-price-card regional-pricing-card">
     <div className="regional-pricing-market"><h3>{label}</h3><span>{currency}</span></div>
     <p className="plan-amount">{formatRegionalPrice(offer.amountMinor, offer.market)}<span>/ month</span></p>
     <p className="credit-pricing-allowance">{offer.monthlyCredits.toLocaleString(locale)} AI credits per paid month</p>
     <p className="regional-pricing-recharge"><strong>{formatRegionalPrice(offer.recharge.amountMinor, offer.market)}</strong> per {offer.recharge.priceQuantity.toLocaleString(locale)} additional credits</p>
+    <p className="regional-pricing-trial">Eligible verified businesses authorize AutoPay within {authorizationWindowHours} hours of setup. AI trial access lasts {accessHours} hours after verified authorization. The first monthly charge is scheduled {firstChargeAfterSetupHours} hours after setup.</p>
   </Reveal>;
 }
 
@@ -55,17 +58,11 @@ export default function RegionalCreditPricing({ page }) {
           {catalog.offers.map(offer => <RegionalPriceCard key={offer.market} offer={offer} />)}
         </div>
         <div className="regional-pricing-details">
-          <div>
-            <h3>Included in both markets</h3>
-            <ul className="regional-pricing-channels">
-              {['Website', 'WhatsApp', 'Instagram'].map(channel => <li key={channel}><FiCheck aria-hidden="true" />{channel}</li>)}
-            </ul>
-            <p>One credit represents 1,000 tokens. Applicable taxes and external messaging charges may be separate.</p>
-          </div>
-          <div>
-            <h3>Trial and first payment</h3>
-            <p>Eligible verified businesses authorize AutoPay within {catalog.trial.authorizationWindowHours} hours of setup for at least {catalog.trial.accessHours} hours of AI trial access. The first monthly charge is scheduled {catalog.trial.firstChargeAfterSetupHours} hours after setup.</p>
-          </div>
+          <h3>Included in both markets</h3>
+          <ul className="regional-pricing-channels">
+            {['Website', 'WhatsApp', 'Instagram'].map(channel => <li key={channel}><FiCheck aria-hidden="true" />{channel}</li>)}
+          </ul>
+          <p>One credit represents 1,000 tokens. Applicable taxes and external messaging charges may be separate.</p>
         </div>
         <Link to="/policies/pricing-and-plans" className="button-text">Read pricing and plan terms</Link>
       </> : <div className="credit-pricing-status regional-pricing-status">

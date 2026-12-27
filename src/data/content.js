@@ -427,7 +427,7 @@ export const faqs = [
   ...(billingTestAvailable() ? [{
     question: 'How do the trial and autopay work?',
     answer: regionalCreditPricingPreview()
-      ? 'Eligible verified businesses authorize AutoPay within six hours of setup for at least 72 hours of AI trial access. The first monthly charge is scheduled 78 hours after setup. The regional pricing preview cannot start a trial or take payment.'
+      ? 'The pricing page shows the AutoPay authorization window, trial length and first scheduled charge for each market. The regional pricing preview cannot start a trial or take payment.'
       : creditPricingPreview()
       ? 'AutoPay authorization starts your AI trial. The pricing page shows the authorization window and when your first monthly charge is scheduled. Check the exact charge date, any authorization amount, and plan price in checkout. To stop the first charge, request cancellation before it is due and wait for provider confirmation.'
       : 'In the test subscription flow, the first monthly charge is scheduled 78 hours after setup, during day four. Authorize autopay within six hours to receive at least 72 hours of AI trial access. If authorization is too late, Teviq closes that mandate and asks you to approve a new one. Check the exact charge date, any authorization amount, and plan price in checkout. Cancel through Plans & payment before the first charge and wait for provider confirmation.'

@@ -77,22 +77,24 @@ export const policyBySlug = Object.fromEntries(
 // Preview copy becomes public only alongside the tested subscription deployment.
 if (autopayPreview) {
   const creditOffer = creditPricingPreview();
+  const regionalPreview = regionalCreditPricingPreview();
   const trial = 'Test subscription flow: the first monthly charge is scheduled 78 hours after setup, during day four. AI trial access opens only after the provider confirms autopay authorization. Authorization must complete within six hours so at least 72 usable hours remain. If it is late, the old mandate must close before a new one is authorized. The dashboard shows the charge date and amount; any authorization charge is shown at checkout. Trial usage limits apply.';
+  const regionalTrial = 'The pricing page shows the AutoPay authorization window, trial length and first scheduled charge for each market. Trial setup and payments are unavailable in the regional preview.';
   const cancellation = creditOffer
     ? 'To stop the first monthly charge, request cancellation in Plans & payment before the scheduled charge. Trial access ends once Razorpay confirms cancellation. If you have a verified paid period, you keep access through its end. Contact support if cancellation is pending or a debit has begun.'
     : 'Cancel autopay from Plans & payment before the displayed trial deadline if you do not want the first subscription charge. Cancellation must be confirmed by the gateway. Your remaining trial or already-paid access keeps its original expiry. If cancellation is pending or a debit has already begun, contact support; clicking Cancel does not reverse an existing payment.';
   for (const policy of publicPolicies) {
     if (policy.slug === 'subscription-cancellation') policy.paragraphs = [cancellation];
-    if (policy.slug === 'refund-policy') policy.paragraphs = [trial, 'Contact support for failed setup, duplicate charges or a charge after a cancellation request. These require payment review; no automatic refund is promised by this test flow.'];
+    if (policy.slug === 'refund-policy') policy.paragraphs = [regionalPreview ? regionalTrial : trial, 'Contact support for failed setup, duplicate charges or a charge after a cancellation request. These require payment review; no automatic refund is promised by this test flow.'];
     if (policy.slug === 'pricing-and-plans') {
       if (creditOffer) policy.summary = 'The Teviq subscription, credit allowance, and trial terms.';
       const plan = creditOffer
         ? 'The Teviq test subscription includes Website, WhatsApp and Instagram. The pricing page shows the current monthly price and included credits. Manual Recharge shows applicable taxes and the full total before payment. WhatsApp message charges may be separate.'
         : policy.paragraphs[0];
-      policy.paragraphs = regionalCreditPricingPreview()
+      policy.paragraphs = regionalPreview
         ? [
           'The regional preview shows one subscription for India and supported international markets. Both include Website, WhatsApp and Instagram. One credit represents 1,000 tokens. Applicable taxes and external messaging charges may apply.',
-          'Eligible verified businesses authorize AutoPay within six hours of setup for at least 72 hours of AI trial access. The first monthly charge is scheduled 78 hours after setup.',
+          regionalTrial,
           'You can compare monthly prices and additional credit rates on the pricing page. Checkout, trial setup and regional recharge are unavailable in the preview. Existing subscriptions retain their original terms.',
         ]
         : [plan, trial, cancellation];
