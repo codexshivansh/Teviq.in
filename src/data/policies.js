@@ -49,7 +49,7 @@ export const publicPolicies = [
     summary: 'Workspace pricing, credit recharges, channel eligibility and trial terms.',
     paragraphs: [
       ...Object.entries(workspaceRates).map(([currency, { market, monthlyMinor, rechargeMinor }]) =>
-        `${market}: ${formatPrice(monthlyMinor, currency)} (${currency}) per workspace per month, including ${includedCredits.toLocaleString('en-US')} credits. Additional credits are priced at ${formatPrice(rechargeMinor, currency)} per ${rechargeCredits.toLocaleString('en-US')} credits.`),
+        `${market}: ${formatPrice(monthlyMinor, currency)} (${currency}) per workspace per month, including ${includedCredits.toLocaleString('en-US')} credits. The proposed recharge rate is ${formatPrice(rechargeMinor, currency)} per ${rechargeCredits.toLocaleString('en-US')} credits.`),
       channelAvailability,
       'Applicable WhatsApp provider message charges may be separate.',
       launchAvailability,

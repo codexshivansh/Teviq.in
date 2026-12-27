@@ -1,31 +1,17 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { estimateWorkspace, formatPrice, workspaceRates } from '../src/data/workspacePricing.js';
+import { formatPrice, includedCredits, rechargeCredits, workspaceRates } from '../src/data/workspacePricing.js';
 
-test('both currencies match the approved monthly and recharge totals', () => {
-  const examples = [
-    [1000, 99900, 1999],
-    [2000, 119900, 2398],
-    [5000, 179900, 3595],
-    [10000, 279900, 5590],
-  ];
+test('the two currencies display the approved monthly and recharge prices', () => {
+  assert.equal(includedCredits, 1000);
+  assert.equal(rechargeCredits, 1000);
 
-  for (const [credits, inr, usd] of examples) {
-    assert.equal(estimateWorkspace(credits, 'INR').totalMinor, inr);
-    assert.equal(estimateWorkspace(credits, 'USD').totalMinor, usd);
+  for (const [currency, monthly, recharge] of [
+    ['INR', '₹999', '₹199'],
+    ['USD', '$19.99', '$3.99'],
+  ]) {
+    const { monthlyMinor, rechargeMinor } = workspaceRates[currency];
+    assert.equal(formatPrice(monthlyMinor, currency), monthly);
+    assert.equal(formatPrice(rechargeMinor, currency), recharge);
   }
-  assert.equal(formatPrice(workspaceRates.INR.monthlyMinor, 'INR'), '₹999');
-  assert.equal(formatPrice(workspaceRates.USD.rechargeMinor, 'USD'), '$3.99');
-});
-
-test('fractional credit consumption only rounds the illustrative recharge upward', () => {
-  assert.deepEqual(estimateWorkspace(998.5, 'USD'), {
-    availableCredits: 1000, rechargeMinor: 0, totalMinor: 1999,
-  });
-  assert.deepEqual(estimateWorkspace(1000.5, 'USD'), {
-    availableCredits: 2000, rechargeMinor: 399, totalMinor: 2398,
-  });
-  assert.deepEqual(estimateWorkspace(2000.1, 'INR'), {
-    availableCredits: 3000, rechargeMinor: 40000, totalMinor: 139900,
-  });
 });
