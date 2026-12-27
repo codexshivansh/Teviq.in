@@ -67,12 +67,13 @@ export default function Pricing({ page = false }) {
           <div className="workspace-pricing-actions">
             <Link to="/book-demo" className="button-violet">Book a Free Demo <FiArrowUpRight aria-hidden="true" /></Link>
           </div>
-          <p className="workspace-note">Get an early look with a guided demo. {launchAvailability}</p>
+          <p className="workspace-note">Request early access and discover how Teviq can work for your business.</p>
         </article>
 
         <div className="workspace-pricing-terms">
           <details>
             <summary>Trial and billing terms</summary>
+            <p>{launchAvailability}</p>
             <p>{trialAllowance} {trialCarryForward}</p>
             <p>{trialTiming[currency]}</p>
           </details>
