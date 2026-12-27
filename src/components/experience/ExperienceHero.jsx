@@ -25,7 +25,7 @@ export default function ExperienceHero() {
           <Link to="/book-demo" className="button-ink">Book a free demo <FiArrowUpRight /></Link>
           <Link to="/live-demo" className="button-text"><span className="play-circle"><FiPlay /></span> Explore demo previews</Link>
         </motion.div>
-        <div className="hero-footnote">Your knowledge. Your channels. Your team in control.<br />Plans from ₹999 / month</div>
+        <div className="hero-footnote">Your knowledge. Your channels. Your team in control.<br />One workspace from ₹999/month in India</div>
         </div>
         <div className={`hero-art ${reduceMotion ? 'is-motion-paused' : ''}`} aria-hidden="true">
           <img src="/hero-human-ai-network.jpg" alt="" width="1660" height="948" fetchpriority="high" decoding="async" />

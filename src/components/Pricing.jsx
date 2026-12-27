@@ -1,34 +1,103 @@
-import { useState } from 'react';
-import { FiArrowUpRight, FiCheck, FiInstagram } from 'react-icons/fi';
-import { FaWhatsapp } from 'react-icons/fa';
+import { useId, useState } from 'react';
+import { FiArrowUpRight, FiCheck } from 'react-icons/fi';
 import { Link } from '../lib/router';
-import { pricingPlans } from '../data/content';
-import Reveal from './experience/Reveal';
+import {
+  channelAvailability, estimateWorkspace, formatPrice, includedCredits, launchAvailability,
+  pricingFaqs, rechargeCredits, trialAllowance, trialCarryForward, trialTiming, workspaceRates,
+} from '../data/workspacePricing';
 import { SectionIntro } from './experience/ExperienceSections';
+import './workspacePricing.css';
 
-const channelBadges = [
-  { label: 'Website', style: 'web', Icon: null },
-  { label: 'WhatsApp', style: 'whatsapp', Icon: FaWhatsapp },
-  { label: 'Instagram', style: 'instagram', Icon: FiInstagram },
+
+const creditCount = new Intl.NumberFormat('en-US');
+const workspaceFeatures = [
+  'Website AI, WhatsApp and Instagram integrations',
+  'Unified customer conversations',
+  'AI grounded in your business knowledge',
+  'Human takeover when your team needs to step in',
 ];
+
 export default function Pricing({ page = false }) {
-  const [selected, setSelected] = useState(2);
-  return <section id="pricing" className={`experience-section pricing-section ${page ? 'pricing-section--page' : ''}`}>
-    <div className="container-shell">
-      <div className="pricing-heading"><SectionIntro heading={page ? 'h1' : 'h2'} label="SIMPLE MONTHLY PLANS" title={<>Choose your channels.<br /><em>Pick your plan.</em></>} description="Website only, website + WhatsApp, or all three channels. Start with the conversations you need to handle today." />
-        <Reveal className="plan-picker"><span>Where do your customers reach you?</span><div role="group" aria-label="Highlight a plan by channel">{['Website', '+ WhatsApp', '+ Instagram'].map((name,index) => <button key={name} aria-pressed={selected === index} onClick={() => setSelected(index)} className={selected === index ? 'selected' : ''}>{name}</button>)}</div></Reveal>
-      </div>
-      <div className="new-pricing-grid">{pricingPlans.map((plan,index) => <Reveal key={plan.name} delay={index * 0.07} className={`new-price-card ${selected === index ? 'is-selected' : ''}`}>
-        <div className="price-card-top"><span className="plan-number">0{index+1}</span><span className="plan-selection-label">{selected === index ? 'YOUR SELECTED CHANNELS' : index === 2 ? 'THE COMPLETE PICTURE' : 'YOUR NEXT CHAPTER'}</span></div>
-        <h3>{plan.name}</h3><p className="plan-description">{plan.tagline}</p>
-        <div className="plan-amount">{plan.monthly}<span>/ month</span></div>
-        <div className="plan-channel-badges" aria-label={`${plan.name} channels`}>
-          {plan.channels.map((channel,i) => { const { label, style, Icon }=channelBadges[i]; return <div key={channel} className={`plan-channel-badge badge-${style}`}><span className="channel-badge-symbol" aria-hidden="true">{Icon ? <Icon /> : <b>www</b>}</span><span>{label}</span></div>; })}
+  const [currency, setCurrency] = useState('INR');
+  const [credits, setCredits] = useState(2000);
+  const creditsId = useId();
+  const { monthlyMinor, rechargeMinor } = workspaceRates[currency];
+  const estimate = estimateWorkspace(credits, currency);
+  const price = (minor) => formatPrice(minor, currency);
+
+  return (
+    <section id="pricing" className={`experience-section pricing-section ${page ? 'pricing-section--page' : ''}`}>
+      <div className="container-shell">
+        <div className="pricing-heading">
+          <SectionIntro heading={page ? 'h1' : 'h2'} label="WORKSPACE PRICING"
+            title={<>Simple pricing.<br /><em>Powerful AI.</em></>}
+            description="One workspace with all three channel integrations. Start with monthly credits and recharge as you grow." />
+          <div className="workspace-currency" role="group" aria-label="Pricing currency">
+            {Object.entries(workspaceRates).map(([code, { market }]) => (
+              <button type="button" key={code} aria-pressed={currency === code} onClick={() => setCurrency(code)}>
+                {market} · {code}
+              </button>
+            ))}
+          </div>
         </div>
-        {(import.meta.env.MODE !== 'production' && import.meta.env.VITE_BILLING_TEST_ENABLED === 'true') ? <a href={`${import.meta.env.VITE_DASHBOARD_URL || 'https://dashboard.teviq.in'}/billing?plan=${plan.name.toLowerCase()}`} className={selected === index ? 'button-violet' : 'button-outline'}>Try {plan.name} checkout <FiArrowUpRight /></a> : <Link to="/book-demo" className={selected === index ? 'button-violet' : 'button-outline'}>Choose {plan.name} <FiArrowUpRight /></Link>}
-        <div className="plan-features-heading">WHAT'S INCLUDED</div><ul>{plan.features.map(feature => <li key={feature}><FiCheck />{feature}</li>)}</ul>
-      </Reveal>)}</div>
-      <Reveal className="pricing-notes"><p>Standard prices · Per store · Billed monthly</p><p>Applicable WhatsApp message charges may be separate from your Teviq plan. <Link to="/policies/pricing-and-plans">View plan terms <FiArrowUpRight /></Link></p></Reveal>
-    </div>
-  </section>;
+
+        <div className="workspace-pricing-grid">
+          <article className="workspace-price-card workspace-price-card--primary">
+            <h3>Teviq workspace</h3>
+            <p className="workspace-price">{price(monthlyMinor)} <span>/ month</span></p>
+            <p className="workspace-allowance">{creditCount.format(includedCredits)} monthly credits included</p>
+            <ul>
+              {workspaceFeatures.map((feature) => <li key={feature}><FiCheck aria-hidden="true" />{feature}</li>)}
+            </ul>
+            <p className="workspace-note">{channelAvailability}</p>
+            <div className="workspace-pricing-actions">
+              <Link to="/book-demo" className="button-violet">Book a Free Demo <FiArrowUpRight aria-hidden="true" /></Link>
+              <Link to="/book-demo?intent=early-access" className="button-outline">Request Early Access <FiArrowUpRight aria-hidden="true" /></Link>
+            </div>
+            <p className="workspace-note">{launchAvailability}</p>
+          </article>
+
+          <article className="workspace-price-card">
+            <h3>Scale without switching plans.</h3>
+            <p className="workspace-price">{price(rechargeMinor)} <span>/ {creditCount.format(rechargeCredits)} additional credits</span></p>
+            <p className="workspace-note">Pay as you go with prepaid credit recharges. Actual credit use varies with conversation length and AI processing.</p>
+            <div className="workspace-calculator">
+              <label htmlFor={creditsId}>Estimated monthly credit use</label>
+              <input id={creditsId} type="range" min="1000" max="10000" step="100" value={credits}
+                onChange={(event) => setCredits(Number(event.target.value))}
+                aria-valuetext={`${creditCount.format(credits)} credits`} />
+              <div className="workspace-range-labels" aria-hidden="true"><span>1,000</span><strong>{creditCount.format(credits)}</strong><span>10,000</span></div>
+              <div className="workspace-estimate" aria-live="polite" aria-atomic="true">
+                <dl>
+                  <div><dt>Workspace subscription</dt><dd>{price(monthlyMinor)}</dd></div>
+                  <div><dt>Illustrative recharge</dt><dd>{price(estimate.rechargeMinor)}</dd></div>
+                  <div><dt>Credits available</dt><dd>{creditCount.format(estimate.availableCredits)}</dd></div>
+                  <div className="workspace-estimate-total"><dt>Estimated monthly total</dt><dd>{price(estimate.totalMinor)}</dd></div>
+                </dl>
+              </div>
+              <p className="workspace-note">This estimate combines the subscription and optional recharges. Extra usage is budgeted in blocks of 1,000 credits.</p>
+            </div>
+          </article>
+        </div>
+
+        <div className="workspace-pricing-terms">
+          <details>
+            <summary>Trial and billing terms</summary>
+            <p>{trialAllowance} {trialCarryForward}</p>
+            <p>{trialTiming[currency]}</p>
+          </details>
+          <Link to="/policies/pricing-and-plans">Read pricing terms <FiArrowUpRight aria-hidden="true" /></Link>
+        </div>
+
+        {page && (
+          <section className="workspace-pricing-faq" aria-labelledby={`${creditsId}-faq`}>
+            <h2 id={`${creditsId}-faq`}>Pricing questions</h2>
+            {pricingFaqs.map(({ question, answer }) => (
+              <details key={question}><summary>{question}</summary><p>{answer}</p></details>
+            ))}
+          </section>
+        )}
+      </div>
+    </section>
+  );
 }

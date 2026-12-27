@@ -47,7 +47,7 @@ function Hero() {
               See Teviq in action <FiArrowRight />
             </Link>
             <Link to="/pricing" className="hero-secondary-button inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold">
-              Explore plans <FiArrowRight />
+              Explore pricing <FiArrowRight />
             </Link>
           </div>
 
