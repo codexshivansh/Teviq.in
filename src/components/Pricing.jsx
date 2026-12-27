@@ -50,7 +50,7 @@ export default function Pricing({ page = false }) {
           <section className="workspace-recharge">
             <h4>Pay-as-you-go</h4>
             <p><strong>{price(rechargeMinor)}</strong> / {creditCount.format(rechargeCredits)} additional credits</p>
-            <small>{currency === 'INR' ? 'Proposed India recharge rate · Coming soon' : 'International recharge rate · Coming soon'}</small>
+            {currency === 'USD' && <small>International recharge rate · Coming soon</small>}
           </section>
           <section className="workspace-inclusions">
             <h4>Everything included in your workspace</h4>
