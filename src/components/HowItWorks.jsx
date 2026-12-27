@@ -10,7 +10,7 @@ function HowItWorks() {
         <SectionHeader
           label="How It Works"
           title="From brand knowledge to connected channels in four clear steps."
-          subtitle="Set up your knowledge, test the answers, then connect the website, WhatsApp or Instagram channels included in your plan."
+          subtitle="Set up your knowledge, test the answers, then review availability for your website, WhatsApp or Instagram connections."
           dark
         />
         <div className="mx-auto mt-20 max-w-4xl">

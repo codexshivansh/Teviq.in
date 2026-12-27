@@ -1,11 +1,13 @@
 import { useRef, useState } from 'react';
 import { isValidBookingPhone, submitDemoBooking } from '../lib/demoBooking';
 import { motion } from 'framer-motion';
-import { Link } from '../lib/router';
+import { Link, useLocation } from '../lib/router';
 import { FiArrowRight, FiArrowUpRight, FiCheck } from 'react-icons/fi';
 import { fadeInUp, stagger } from '../lib/animations';
 
 function BookDemoPage() {
+  const { search } = useLocation();
+  const earlyAccess = new URLSearchParams(search).get('intent') === 'early-access';
   const submissionPending = useRef(false);
   const [submitStatus, setSubmitStatus] = useState('idle');
   const [submitMessage, setSubmitMessage] = useState('');
@@ -90,7 +92,7 @@ function BookDemoPage() {
       website: values.website,
       platform: values.platform,
       'monthly orders': values.monthlyOrders,
-      message: values.message,
+      message: earlyAccess ? ['Early access request', values.message].filter(Boolean).join('\n') : values.message,
     };
 
     submissionPending.current = true;
@@ -114,18 +116,18 @@ function BookDemoPage() {
         <motion.div className="container-shell booking-layout" initial="hidden" animate="visible" variants={stagger}>
           <motion.div variants={fadeInUp} className="booking-intro">
             <span className="section-kicker"><span /> LET'S MAKE IT YOURS</span>
-            <h1>See what better<br />support feels like.<br /><em>For your brand.</em></h1>
-            <p>Bring your questions. We’ll walk through Teviq together and explore how it fits the way you support customers.</p>
+            <h1>{earlyAccess ? <>Request <em>early access.</em></> : <>See what better<br />support feels like.<br /><em>For your brand.</em></>}</h1>
+            <p>{earlyAccess ? 'Tell us about your business and we’ll follow up about onboarding availability.' : 'Bring your questions. We’ll walk through Teviq together and explore how it fits the way you support customers.'}</p>
             <div className="booking-agenda">
               <span>IN YOUR WALKTHROUGH</span>
-              {['Your channels and customer questions', 'Your products, services and sales objections', 'The right plan and next steps'].map(item => <div key={item}><FiCheck />{item}</div>)}
+              {['Your channels and customer questions', 'Your products, services and sales objections', 'Workspace pricing and next steps'].map(item => <div key={item}><FiCheck />{item}</div>)}
             </div>
             <div className="booking-contact">Prefer a conversation first?<a href="mailto:helloteviq@gmail.com">helloteviq@gmail.com <FiArrowUpRight /></a></div>
           </motion.div>
           <motion.div variants={fadeInUp} className="booking-form-card">
-            {isSuccess ? <div className="booking-success" role="status"><span className="booking-success-icon"><FiCheck /></span><h2>You're on our list.</h2><p>Your demo request has been received. Our team will follow up with the next steps.</p><Link to="/" className="button-ink">Back to Teviq <FiArrowUpRight /></Link></div> :
+            {isSuccess ? <div className="booking-success" role="status"><span className="booking-success-icon"><FiCheck /></span><h2>You're on our list.</h2><p>{earlyAccess ? 'Your early access request has been received.' : 'Your demo request has been received.'} Our team will follow up with the next steps.</p><Link to="/" className="button-ink">Back to Teviq <FiArrowUpRight /></Link></div> :
             <form onSubmit={handleSubmit} noValidate>
-              <div className="booking-form-title"><h2>Tell us a little about you.</h2><p>A few details, and we can make the demo useful.</p></div>
+              <div className="booking-form-title"><h2>Tell us a little about you.</h2><p>{earlyAccess ? 'Share your details so we can follow up about onboarding.' : 'A few details, and we can make the demo useful.'}</p></div>
               {submitMessage && <div className="booking-error" role="alert">{submitMessage}</div>}
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className={labelClass}>Your name <span aria-hidden="true">*</span><input className={inputClass} name="fullName" type="text" autoComplete="name" required placeholder="Full name" /></label>
@@ -139,7 +141,7 @@ function BookDemoPage() {
                 <label className={labelClass}>Monthly orders (if applicable)<select className={inputClass} name="monthlyOrders" defaultValue=""><option value="">Select orders</option>{orderOptions.map(option => <option key={option} value={option}>{option}</option>)}</select></label>
               </div></details>
               <label className={labelClass}>What would you like help with?<textarea className={`${inputClass} min-h-[105px] resize-y`} name="message" placeholder="Your channels, customer questions, sales objections, or support challenges…" /></label>
-              <button type="submit" disabled={isSubmitting} className="button-violet booking-submit disabled:cursor-not-allowed disabled:opacity-70">{isSubmitting ? 'Sending your request…' : 'Book my free demo'}{!isSubmitting && <FiArrowUpRight />}</button>
+              <button type="submit" disabled={isSubmitting} className="button-violet booking-submit disabled:cursor-not-allowed disabled:opacity-70">{isSubmitting ? 'Sending your request…' : earlyAccess ? 'Request early access' : 'Book my free demo'}{!isSubmitting && <FiArrowUpRight />}</button>
               <p className="booking-privacy">Required fields are marked *. Your details help us respond to this request. <Link to="/privacy">Privacy policy</Link></p>
             </form>}
           </motion.div>

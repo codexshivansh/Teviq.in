@@ -1,5 +1,5 @@
-const autopayPreview = (import.meta.env.MODE !== 'production' && import.meta.env.VITE_BILLING_TEST_ENABLED === 'true');
-export const policyLastUpdated = autopayPreview ? '13 November 2026' : '1 November 2026';
+export const policyLastUpdated = '1 November 2026';
+import { channelAvailability, formatPrice, includedCredits, launchAvailability, rechargeCredits, trialAllowance, trialCarryForward, trialTiming, workspaceRates } from './workspacePricing';
 
 export const publicPolicies = [
   {
@@ -7,9 +7,14 @@ export const publicPolicies = [
     href: '/policies/refund-policy',
     label: 'Billing',
     title: 'Refund Policy',
+    lastUpdated: '26 December 2026',
     summary: 'Free-trial access, paid subscription refunds, and billing-cycle terms.',
     paragraphs: [
-      'When offered and activated for your workspace, the Teviq free trial runs for 3 days from activation. Configured reply and AI usage limits apply; confirm the applicable limits in your trial details. Paid subscription prices and billing terms are provided before payment. Once your paid subscription begins, payments are non-refundable. We do not offer partial or prorated refunds for unused time within a billing cycle. If you experience technical issues during setup, our support team will work with you to resolve them — please contact us before requesting a refund.',
+      trialAllowance,
+      trialCarryForward,
+      trialTiming.INR,
+      trialTiming.USD,
+      'After paid activation, subscription payments have no voluntary or prorated refund. Erroneous or duplicate charges and refunds required by law remain eligible. Contact Teviq support for payment review.',
     ],
   },
   {
@@ -40,9 +45,18 @@ export const publicPolicies = [
     href: '/policies/pricing-and-plans',
     label: 'Commercial terms',
     title: 'Pricing & Plans',
-    summary: 'Current monthly plans, included channels, and billing details.',
+    lastUpdated: '26 December 2026',
+    summary: 'Workspace pricing, credit recharges, channel eligibility and trial terms.',
     paragraphs: [
-      'Teviq monthly plans: Starter ₹999 for website support; Standard ₹2,499 for website + WhatsApp; Growth ₹3,199 for website + WhatsApp + Instagram. Applicable WhatsApp message charges may be billed separately from the Teviq plan fee. Contact Teviq for current plan availability and onboarding details.',
+      ...Object.entries(workspaceRates).map(([currency, { market, monthlyMinor, rechargeMinor }]) =>
+        `${market}: ${formatPrice(monthlyMinor, currency)} (${currency}) per workspace per month, including ${includedCredits.toLocaleString('en-US')} credits. Additional credits are priced at ${formatPrice(rechargeMinor, currency)} per ${rechargeCredits.toLocaleString('en-US')} credits.`),
+      channelAvailability,
+      'Applicable WhatsApp provider message charges may be separate.',
+      launchAvailability,
+      trialAllowance,
+      trialCarryForward,
+      trialTiming.INR,
+      trialTiming.USD,
       'You can cancel your Teviq subscription anytime. There is no minimum commitment period or notice period. After cancellation, access continues until the end of the current billing cycle and you will not be charged again. If you later resubscribe, the price will be the then-current standard rate. Contact Teviq support to request cancellation and obtain confirmation.',
     ],
   },
@@ -71,14 +85,3 @@ export const publicPolicies = [
 export const policyBySlug = Object.fromEntries(
   publicPolicies.map((policy) => [policy.slug, policy]),
 );
-
-// Preview copy becomes public only alongside the tested subscription deployment.
-if (autopayPreview) {
-  const trial = 'Test subscription flow: your 72-hour trial starts when you start setup. The dashboard shows its exact end time and first scheduled monthly charge. Authorize autopay to continue after the trial. Payment-method authorization charges, if applicable, are shown at checkout. Trial usage limits apply.';
-  const cancellation = 'Cancel autopay from Plans & payment before the displayed trial deadline if you do not want the first subscription charge. Cancellation must be confirmed by the gateway. Your remaining trial or already-paid access keeps its original expiry. If cancellation is pending or a debit has already begun, contact support; clicking Cancel does not reverse an existing payment.';
-  for (const policy of publicPolicies) {
-    if (policy.slug === 'subscription-cancellation') policy.paragraphs = [cancellation];
-    if (policy.slug === 'refund-policy') policy.paragraphs = [trial, 'Contact support for failed setup, duplicate charges or a charge after a cancellation request. These require payment review; no automatic refund is promised by this test flow.'];
-    if (policy.slug === 'pricing-and-plans') policy.paragraphs = [policy.paragraphs[0], trial, cancellation];
-  }
-}

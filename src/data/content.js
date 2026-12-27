@@ -1,3 +1,4 @@
+import { channelAvailability, pricingFaqs } from './workspacePricing';
 import {
   FiAlertTriangle,
   FiBarChart2,
@@ -35,15 +36,15 @@ export const siteUrl = 'https://www.teviq.in';
 export const seoByPath = {
   '/': {
     title: 'Teviq AI – Support & Sales for B2B and D2C Businesses',
-    description: 'Customer support, sales assistance and objection handling for B2B and D2C businesses across website, WhatsApp and Instagram, grounded in your knowledge.',
+    description: 'AI support and sales for B2B and D2C businesses. See workspace pricing, included monthly credits and pay-as-you-go recharge rates.',
   },
   '/product': {
     title: 'Product | Teviq Support AI',
     description: 'AI support and sales assistance for B2B and D2C businesses, using product, service and policy knowledge across website, WhatsApp and Instagram.',
   },
   '/pricing': {
-    title: 'Pricing | Teviq AI',
-    description: 'Clear monthly Teviq plans for B2B and D2C businesses, from website support to website, WhatsApp and Instagram.',
+    title: 'Workspace Pricing & AI Credits | Teviq AI',
+    description: 'One Teviq workspace with 1,000 monthly AI credits. Compare India and international pricing, estimate credit recharges and book a free demo.',
   },
   '/book-demo': {
     title: 'Book a Demo | Teviq AI',
@@ -79,7 +80,7 @@ export const seoByPath = {
   },
   '/policies/pricing-and-plans': {
     title: 'Pricing & Plans Policy | Teviq AI',
-    description: 'Review Teviq monthly plans, channel availability, and billing details.',
+    description: 'Review workspace pricing, credit recharges, channel activation and trial terms.',
   },
   '/policies/support-response-time': {
     title: 'Support Response Time | Teviq AI',
@@ -344,61 +345,6 @@ export const comparisonRows = [
   ['Priced for early Indian D2C', 'yes', 'no', 'yes'],
 ];
 
-export const pricingPlans = [
-  {
-    name: 'Starter',
-    monthly: '₹999',
-    period: '/month',
-    tagline: 'AI support on your website, live in minutes.',
-    channels: ['Website widget'],
-    features: [
-      'Website AI support widget',
-      'Live order tracking & FAQs',
-      'Returns & exchange guidance',
-      'Brand policy, PDF & FAQ training',
-      'Product cards & recommendations',
-      'Email support',
-    ],
-    cta: 'Get Started',
-    accent: 'from-zinc-700 to-zinc-900',
-  },
-  {
-    name: 'Standard',
-    monthly: '₹2,499',
-    period: '/month',
-    tagline: 'One brain across your website and WhatsApp.',
-    channels: ['Website widget', 'WhatsApp'],
-    features: [
-      'Everything in Starter',
-      'WhatsApp Business channel',
-      'Unified conversation memory',
-      'Pre-sale objection handling',
-      'Human handoff on WhatsApp',
-      'Priority onboarding',
-    ],
-    cta: 'Get Started',
-    accent: 'from-indigo to-sky',
-  },
-  {
-    name: 'Growth',
-    monthly: '₹3,199',
-    period: '/month',
-    tagline: 'One support brain across all three channels.',
-    badge: 'Recommended',
-    highlight: true,
-    channels: ['Website widget', 'WhatsApp', 'Instagram DM'],
-    features: [
-      'Everything in Standard',
-      'Instagram DM support',
-      'Omnichannel inbox',
-      'Advanced analytics & insights',
-      'Dedicated onboarding support',
-    ],
-    cta: 'Get Started',
-    accent: 'from-fuchsia-500 to-indigo',
-  },
-];
-
 export const steps = [
   {
     number: '01',
@@ -413,7 +359,7 @@ export const steps = [
   {
     number: '03',
     title: 'Go live across your channels',
-    body: 'Add the website widget and connect the WhatsApp or Instagram accounts included in your plan. Your team manages conversations from one brain.',
+    body: 'Install the website widget and confirm which WhatsApp or Instagram accounts are eligible to connect. Your team manages conversations from one brain.',
   },
   {
     number: '04',
@@ -423,21 +369,17 @@ export const steps = [
 ];
 
 export const faqs = [
-  ...((import.meta.env.MODE !== 'production' && import.meta.env.VITE_BILLING_TEST_ENABLED === 'true') ? [{
-    question: 'How do the trial and autopay work?',
-    answer: 'In the test subscription flow, start a 72-hour trial and authorize monthly autopay. Your dashboard shows the exact first-charge deadline and amount. Cancel through Plans & payment before that deadline and check for cancellation confirmation to stop the scheduled charge. Your remaining trial time is preserved. A debit already in progress requires support review.'
-  }] : []),
   {
     question: 'Is Teviq for B2B or D2C businesses?',
     answer: 'Both. Teviq uses your product, service and policy knowledge to help with customer support, enquiries and sales objections. B2B teams can explain service scope and onboarding; D2C teams can answer product, delivery and return questions. Shopify-specific features apply to connected stores, not every business.',
   },
   {
     question: 'Which channels does Teviq support today?',
-    answer: 'Teviq supports website chat, WhatsApp Business, and Instagram DMs. Which channels are included depends on your plan; channels are connected during onboarding. Email is not currently listed as a supported channel.',
+    answer: channelAvailability,
   },
   {
     question: 'Do I need technical knowledge to set up Teviq?',
-    answer: 'No. We help pilot brands with setup, widget installation, WhatsApp connection and knowledge configuration. You mainly share policies, FAQs and support rules.',
+    answer: 'No. We help pilot brands with widget setup and knowledge configuration, and review eligibility for social channel connections. You mainly share policies, FAQs and support rules.',
   },
   {
     question: 'Does it connect to my real Shopify store?',
@@ -459,6 +401,7 @@ export const faqs = [
     question: 'Can I update policies later?',
     answer: 'Yes. Brand knowledge is designed to be updated anytime your return rules, shipping rules, FAQs and products change.',
   },
+  ...pricingFaqs,
 ];
 
 export const roiMetrics = [
