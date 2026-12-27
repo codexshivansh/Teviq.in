@@ -44,7 +44,7 @@ export const seoByPath = {
   },
   '/pricing': {
     title: 'Workspace Pricing & AI Credits | Teviq AI',
-    description: 'One Teviq workspace with 1,000 monthly AI credits. Compare India and international pricing, estimate credit recharges and book a free demo.',
+    description: 'One Teviq workspace with 1,000 monthly AI credits. Compare India and international pricing, see recharge rates and book a free demo.',
   },
   '/book-demo': {
     title: 'Book a Demo | Teviq AI',
