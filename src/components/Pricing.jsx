@@ -11,9 +11,13 @@ import './workspacePricing.css';
 
 const creditCount = new Intl.NumberFormat('en-US');
 const workspaceFeatures = [
-  'Unified customer conversations',
-  'AI grounded in your business knowledge',
-  'Human takeover when your team needs to step in',
+  `${creditCount.format(includedCredits)} monthly AI credits`,
+  'Website, WhatsApp & Instagram integrations',
+  'Unified customer inbox',
+  'AI-powered customer support & sales',
+  'Personalized AI powered by your business knowledge',
+  'Seamless human takeover',
+  'Flexible pay-as-you-go credit recharges',
 ];
 
 export default function Pricing({ page = false }) {
@@ -41,7 +45,6 @@ export default function Pricing({ page = false }) {
         <article className="workspace-price-card">
           <h3>Teviq Workspace</h3>
           <p className="workspace-price">{price(monthlyMinor)} <span>/ month</span></p>
-          <p className="workspace-allowance">{creditCount.format(includedCredits)} monthly AI credits included</p>
           <p className="workspace-conversations">Estimated 200 AI conversations*</p>
           <p className="workspace-note">*Illustrative estimate only. Actual capacity varies with conversation length and complexity. Production performance has yet to be measured.</p>
           <section className="workspace-recharge">
@@ -49,15 +52,18 @@ export default function Pricing({ page = false }) {
             <p><strong>{price(rechargeMinor)}</strong> / {creditCount.format(rechargeCredits)} additional credits</p>
             <small>{currency === 'INR' ? 'Proposed India recharge rate · Coming soon' : 'International recharge rate · Coming soon'}</small>
           </section>
-          <div className="workspace-channels">
-            <span><FiGlobe aria-hidden="true" /> Website</span>
-            <span><FaWhatsapp aria-hidden="true" /> WhatsApp</span>
-            <span><FiInstagram aria-hidden="true" /> Instagram</span>
-          </div>
-          <ul>
-            {workspaceFeatures.map((feature) => <li key={feature}><FiCheck aria-hidden="true" />{feature}</li>)}
-          </ul>
-          <p className="workspace-note">{channelAvailability}</p>
+          <section className="workspace-inclusions">
+            <h4>Everything included in your workspace</h4>
+            <ul>
+              {workspaceFeatures.map((feature) => (
+                <li key={feature}>
+                  <FiCheck className="workspace-feature-check" aria-hidden="true" />
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <p className="workspace-note"><span className="workspace-channel-icons" aria-hidden="true"><FiGlobe /><FaWhatsapp /><FiInstagram /></span>{channelAvailability}</p>
           <div className="workspace-pricing-actions">
             <Link to="/book-demo" className="button-violet">Book a Free Demo <FiArrowUpRight aria-hidden="true" /></Link>
           </div>

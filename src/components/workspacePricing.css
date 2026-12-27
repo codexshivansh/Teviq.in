@@ -52,24 +52,37 @@
   letter-spacing: 0;
   color: #5e5069;
 }
-.workspace-allowance {
-  margin-top: 8px;
-  color: #523675;
+.workspace-inclusions { margin: 26px 0 18px; }
+.workspace-inclusions h4 {
+  font-size: clamp(20px, 2.4vw, 24px);
   font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -.025em;
 }
-.workspace-price-card ul {
+.workspace-inclusions ul {
   display: grid;
-  gap: 10px;
-  margin: 25px 0 16px;
+  gap: 12px;
+  margin-top: 16px;
 }
-.workspace-price-card li {
+.workspace-inclusions li {
   display: flex;
-  align-items: baseline;
-  gap: 9px;
+  align-items: flex-start;
+  gap: 12px;
+  color: #372542;
+  font-size: clamp(17px, 1.5vw, 18px);
+  font-weight: 600;
+  line-height: 1.45;
 }
-.workspace-price-card li svg {
-  flex: 0 0 15px;
-  color: #654381;
+.workspace-feature-check {
+  flex: 0 0 21px;
+  width: 21px;
+  height: 21px;
+  margin-top: 2px;
+  padding: 3px;
+  border-radius: 50%;
+  color: #633589;
+  background: #e8daf3;
+  stroke-width: 3;
 }
 .workspace-note, .workspace-pricing-terms p, .workspace-pricing-faq p {
   color: #5e5069;
@@ -99,8 +112,13 @@
   font-size: 15px;
   font-weight: 400;
 }
-.workspace-channels { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 24px; }
-.workspace-channels span { display: inline-flex; align-items: center; gap: 6px; color: #523675; }
+.workspace-channel-icons {
+  display: inline-flex;
+  gap: 6px;
+  margin-right: 8px;
+  vertical-align: middle;
+  color: #654381;
+}
 .workspace-recharge h4 { font-size: 16px; font-weight: 600; }
 .workspace-recharge small { font-size: 14px; }
 .workspace-recharge {
