@@ -1,0 +1,85 @@
+/* Official brand refinement. No changes to widget motion, routing or commerce. */
+:root { --line: #ded8e5; }
+.nav-capsule { border-color: #ded8e5; background: #fffefaF5; box-shadow: 0 8px 32px #29203509; }
+.new-nav-logo .brand-wordmark { height: 36px; }
+.new-nav-links { gap: 28px; margin-left: 28px; }
+.new-nav-links>a, .nav-resources>button { font-size: 14px; color: #4f485a; }
+.nav-demo { font-size: 14px; }
+.nav-reading-progress { background: #7540d1; }
+.new-resource-menu { border-color: #ded8e5; }
+.new-resource-menu small { font-size: 13px; line-height: 1.6; }
+/* The approved hero composition and small-screen artwork rules remain intact. */
+.hero-announcement { background: #fffdf9e8; border-color: #d4c8e0; color: #4b3d5a; }
+.hero-copy .hero-description { color: #51485c; }
+.hero-footnote { color: #62556e; font-size: 14px; line-height: 1.8; }
+.product-stage-label { color: #645471; }
+.experience-window { border-color: #d5cbdc; box-shadow: 0 24px 70px #3824480c, 0 2px 8px #38244805; }
+.experience-toolbar { background: #f6f3fa; }
+/* Original mascot artwork, static in product illustrations. */
+.teviq-symbol.brain-logo.brand-assistant { background: transparent; border: 0; padding: 0; width: 42px; height: 42px; border-radius: 0; }
+.journey-hub.brain-logo.brand-assistant { position: absolute; left: 50%; transform: translateX(-50%); width: 52px; height: 52px; }
+.brand-assistant img { width: 100%; height: 100%; object-fit: contain; }
+.mini-bubble .brain-logo.brand-assistant { width: 30px; height: 30px; }
+.knowledge-core .brain-logo.brand-assistant { width: 74px; height: 74px; position: relative; z-index: 1; }
+.brand-principles { padding: 38px 0 44px; border-block: 1px solid #e4dfe9; background: #f7f4fa; }
+.brand-principles-label { font-size: 11px; font-weight: 650; letter-spacing: .16em; color: #685578; margin-bottom: 26px; }
+.brand-principles-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 36px; }
+.brand-principle { display: flex; align-items: flex-start; gap: 14px; }
+.brand-principle>svg { width: 22px; height: 22px; flex-shrink: 0; color: #7240bb; margin-top: 2px; }
+.brand-principle h2 { font-size: 16px; font-weight: 650; letter-spacing: -.02em; line-height: 1.4; }
+.brand-principle p { font-size: 14px; line-height: 1.75; color: #62576b; margin-top: 7px; max-width: 310px; }
+/* Quiet surfaces and one purple accent, without removing channel identity. */
+.experience-home .audience-card { border-color: #ded5e6; box-shadow: none; }
+.experience-home .channel-showcase { border-color: #ddd4e4; border-radius: 20px; }
+.experience-home .channel-showcase--website { background: #f2edf9; }
+.experience-home .channel-showcase--whatsapp { background: #eef3ef; }
+.experience-home .channel-showcase--instagram { background: #f7efec; }
+.experience-home .channel-showcase>p { color: #5c5364; }
+.experience-home .channel-card-heading { font-size: 12px; letter-spacing: .12em; }
+.experience-home .channel-card-foot { border-color: #ddd4e4; }
+.experience-home .knowledge-section { background: #22192f; }
+.experience-home .section-intro--light>p { color: #d7cbe2; }
+.experience-home .knowledge-orbit { opacity: .45; }
+.experience-home .journey-card { border-color: #ded5e6; }
+.workspace-price-card { border-color: #d4c0e8; box-shadow: 0 18px 55px #56357108; }
+.workspace-pricing-actions .button-violet { background: #6336be; }
+/* A recognisable brand sign-off in place of a stock customer illustration. */
+.closing-card { background: linear-gradient(120deg,#281d39,#39224f); border-color: #4e365f; box-shadow: none; }
+.closing-card h2 em { color: #d7b9ff; }
+.closing-topline,.closing-bottom p,.closing-chat { color: #e1d5eb; }
+.closing-spark { animation: none; color: #bea2df; }
+.closing-story { display: grid; grid-template-columns: minmax(0,1fr) 240px; align-items: center; gap: 28px; }
+.closing-story h2 { max-width: 700px; }
+.closing-mascot { display: grid; place-items: center; padding-top: 22px; }
+.closing-mascot img { width: 220px; height: 220px; object-fit: contain; filter: drop-shadow(0 22px 26px #0a031f55); }
+.footer-main { padding-top: 30px; border-top: 1px solid #e0d9e7; }
+.footer-brand .brand-wordmark { height: 42px; }
+.footer-brand>p,.footer-link-group>a { color: #51465d; }
+.footer-link-group>h2 { color: #79638a; font-size: 11px; letter-spacing: .15em; font-weight: 700; }
+.footer-asterisk { color: #8f6bc0; }
+.footer-signoff>p { color: #5d4376; }
+.footer-signoff>span:last-child,.footer-bottom,.footer-bottom a { color: #6e5c7d; }
+@media(max-width:1000px) {
+  .new-nav-links { gap: 20px; margin-left: 0; }
+  .brand-principles-grid { gap: 22px; }
+}
+@media(max-width:760px) {
+  .brand-principles-grid { grid-template-columns: 1fr; gap: 24px; }
+  .brand-principles { padding: 30px 0; }
+  .brand-principle p { max-width: 100%; }
+  .closing-story { grid-template-columns: 1fr; gap: 0; }
+  .closing-mascot { display: none; }
+}
+@media(max-width:640px) {
+  .new-nav-logo .brand-wordmark { height: 30px; }
+  .hero-footnote { font-size: 13px; }
+  .footer-brand .brand-wordmark { height: 37px; }
+}
+/* Tablet content gets the same uninterrupted text-first layout as mobile. */
+@media(min-width:901px) and (max-width:1024px) {
+  .hero-art { display: none; }
+  .hero-copy { width: 100%; min-height: 0; text-align: center; }
+  .hero-copy .hero-headline,.hero-copy .hero-description,.hero-copy .hero-footnote { margin-inline: auto; }
+  .hero-copy .hero-actions { justify-content: center; }
+  .hero-product-stage { margin-top: 28px; }
+}

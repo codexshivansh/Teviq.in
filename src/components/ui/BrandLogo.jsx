@@ -1,7 +1,7 @@
-function BrandLogo({ variant = 'light', className = '' }) {
-  const src = variant === 'dark' ? '/logo-dark.png' : '/logo-light.png';
+import darkWordmark from '../../assets/teviq-wordmark-dark.png';
+import lightWordmark from '../../assets/teviq-wordmark-light.png';
 
-  return <img src={src} alt="Teviq.in" className={`w-auto object-contain ${className}`} />;
+export default function BrandLogo({ variant = 'light', className = '' }) {
+  return <img src={variant === 'dark' ? lightWordmark : darkWordmark} alt="Teviq.in"
+    width="1003" height="301" decoding="async" className={`brand-wordmark w-auto object-contain ${className}`} />;
 }
-
-export default BrandLogo;

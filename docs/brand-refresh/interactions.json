@@ -1,0 +1,7 @@
+[
+  "Greeting opens unchanged live chatbot UI; no message sent",
+  "India and international prices, collapsed FAQs and availability disclosures preserved",
+  "Mobile menu opens and Escape restores focus",
+  "1024px tablet has no illustration or reserved hero height",
+  "Undefined client route has 404 UI; hosted status covered by existing rewrite tests, not a Vite HTTP claim"
+]
