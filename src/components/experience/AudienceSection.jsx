@@ -24,7 +24,7 @@ export default function AudienceSection() {
   return <section id="who-its-for" className="experience-section audience-section">
     <div className="container-shell">
       <div className="section-heading-row">
-        <SectionIntro label="WHO TEVIQ IS FOR" title={<>Selling to businesses?<br /><em>Or directly to customers?</em></>} description="Teviq helps with both. Give it the facts about your business, and it can support the questions your customers actually ask." />
+        <SectionIntro label="WHO TEVIQ IS FOR" title={<>Who do <em>you sell to?</em></>} description="From the first enquiry to post-purchase support, Teviq adapts to the way your customers buy." />
         <Reveal><Link to="/book-demo" className="button-text">See how it fits your business <FiArrowUpRight /></Link></Reveal>
       </div>
       <div className="audience-grid">{audiences.map(({ label, Icon, className, title, description, tasks, question }, index) =>
@@ -32,7 +32,7 @@ export default function AudienceSection() {
           <div className="audience-label"><span><Icon aria-hidden="true" /></span>{label}</div>
           <h3>{title}</h3><p>{description}</p>
           <ul>{tasks.map(task => <li key={task}><FiCheck aria-hidden="true" /><span>{task}</span></li>)}</ul>
-          <div className="audience-question"><span>THE KIND OF QUESTION TEVIQ CAN HELP WITH</span><p>{question}</p></div>
+          <div className="audience-question"><span>SAMPLE QUESTION</span><p>{question}</p></div>
         </Reveal>
       )}</div>
       <p className="audience-boundary">Answers depend on the knowledge and channels you connect. Store integrations such as live order tracking apply only where supported.</p>

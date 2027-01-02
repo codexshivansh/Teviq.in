@@ -2,18 +2,19 @@ import { useEffect } from 'react';
 import { useLocation } from '../lib/router';
 
 function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const location = useLocation();
 
   useEffect(() => {
-    if (hash) {
-      const target = document.querySelector(hash);
+    if (location.hash) {
+      const target = document.getElementById(location.hash.slice(1));
       if (target) {
-        window.requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-        return;
+        const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+        const frame = window.requestAnimationFrame(() => target.scrollIntoView({ behavior, block: 'start' }));
+        return () => window.cancelAnimationFrame(frame);
       }
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [pathname, hash]);
+  }, [location]);
 
   return null;
 }

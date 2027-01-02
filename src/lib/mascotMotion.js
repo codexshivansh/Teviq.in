@@ -5,6 +5,8 @@ export function mountMascotLauncher() {
     const launcher = document.querySelector(launcherSelector);
     if (!launcher) return false;
 
+    const avatar = launcher.previousElementSibling.querySelector('.teviq-chat-avatar');
+    avatar?.setAttribute('role', 'img');
     const float = document.createElement('span');
     float.className = 'teviq-mascot-float';
     float.setAttribute('aria-hidden', 'true');
@@ -16,6 +18,7 @@ export function mountMascotLauncher() {
     float.append(face);
     launcher.append(float);
     document.body.setAttribute('data-teviq-site-mascot', '');
+    syncChatFocus(launcher, launcher.previousElementSibling);
     attachMotion(launcher, eyes);
     return true;
   }
@@ -25,6 +28,28 @@ export function mountMascotLauncher() {
     if (enhance()) observer.disconnect();
   });
   observer.observe(document.body, { childList: true });
+}
+
+// The full-screen chat covers the site on small devices. Keep keyboard
+// navigation in the visible controls and restore focus when it closes.
+function syncChatFocus(launcher, panel) {
+  const site = document.getElementById('root');
+  let wasOpen = false;
+  function update() {
+    const open = panel.classList.contains('is-open');
+    const fullScreen = open && panel.classList.contains('teviq-mobile-open');
+    panel.inert = !open;
+    launcher.inert = open;
+    launcher.setAttribute('aria-expanded', String(open));
+    site.inert = fullScreen;
+    if (fullScreen && !panel.contains(document.activeElement)) {
+      panel.querySelector('.teviq-chat-close')?.focus({ preventScroll: true });
+    }
+    if (wasOpen && !open) launcher.focus({ preventScroll: true });
+    wasOpen = open;
+  }
+  new MutationObserver(update).observe(panel, { attributes: true, attributeFilter: ['class'] });
+  update();
 }
 
 function attachMotion(launcher, eyes) {

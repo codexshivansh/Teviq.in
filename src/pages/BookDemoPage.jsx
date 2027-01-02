@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { isValidBookingPhone, submitDemoBooking } from '../lib/demoBooking';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from '../lib/router';
-import { FiArrowRight, FiArrowUpRight, FiCheck } from 'react-icons/fi';
+import { FiArrowUpRight, FiCheck } from 'react-icons/fi';
 import { fadeInUp, stagger } from '../lib/animations';
 
 function BookDemoPage() {
@@ -11,12 +11,7 @@ function BookDemoPage() {
   const [submitMessage, setSubmitMessage] = useState('');
   const platformOptions = ['Shopify', 'WooCommerce', 'Custom', 'Other'];
   const orderOptions = ['Under 500', '500–2,000', '2,000–10,000', '10,000+'];
-  const nextSteps = [
-    'We review your business.',
-    'We schedule a personalized demo.',
-    'We show how Teviq fits your support workflow.',
-    'If it’s a good fit, we help you get started.',
-  ];
+  const reduce = useReducedMotion();
   const inputClass = 'mt-2 w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm font-medium text-black outline-none transition placeholder:text-zinc-400 focus:border-indigo focus:ring-4 focus:ring-indigo/10';
   const labelClass = 'text-sm font-semibold text-zinc-700';
 
@@ -73,6 +68,16 @@ function BookDemoPage() {
     setSubmitStatus('submitting');
     setSubmitMessage('');
 
+    // Keep the same validation and busy states without transmitting form data.
+    if (import.meta.env.DEV) {
+      submissionPending.current = true;
+      await new Promise(resolve => setTimeout(resolve, 550));
+      submissionPending.current = false;
+      setSubmitStatus('success');
+      form.reset();
+      return;
+    }
+
     const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
 
     if (!accessKey) {
@@ -111,10 +116,10 @@ function BookDemoPage() {
   return (
     <main className="booking-page">
       <section className="booking-section">
-        <motion.div className="container-shell booking-layout" initial="hidden" animate="visible" variants={stagger}>
+        <motion.div className="container-shell booking-layout" initial={reduce ? false : 'hidden'} animate="visible" variants={stagger}>
           <motion.div variants={fadeInUp} className="booking-intro">
-            <span className="section-kicker"><span /> LET'S MAKE IT YOURS</span>
-            <h1>See what better<br />support feels like.<br /><em>For your brand.</em></h1>
+            <span className="section-kicker"><span /> BOOK A DEMO</span>
+            <h1>See Teviq at work<br /><em>for your business.</em></h1>
             <p>Bring your questions. We’ll walk through Teviq together and explore how it fits the way you support customers.</p>
             <div className="booking-agenda">
               <span>IN YOUR WALKTHROUGH</span>
@@ -122,10 +127,17 @@ function BookDemoPage() {
             </div>
             <div className="booking-contact">Prefer a conversation first?<a href="mailto:helloteviq@gmail.com">helloteviq@gmail.com <FiArrowUpRight /></a></div>
           </motion.div>
-          <motion.div variants={fadeInUp} className="booking-form-card">
-            {isSuccess ? <div className="booking-success" role="status"><span className="booking-success-icon"><FiCheck /></span><h2>You're on our list.</h2><p>Your demo request has been received. Our team will follow up with the next steps.</p><Link to="/" className="button-ink">Back to Teviq <FiArrowUpRight /></Link></div> :
+          <motion.div variants={fadeInUp} className="booking-form-card glass-panel">
+            {isSuccess ? <div className="booking-success" role="status">
+              <span className="booking-success-icon"><FiCheck /></span>
+              {import.meta.env.DEV
+                ? <><h2>Preview complete.</h2><p>Your form passed validation. No demo request was sent.</p></>
+                : <><h2>You're on our list.</h2><p>Your demo request has been received. Our team will follow up with the next steps.</p></>}
+              <Link to="/" className="button-ink">Back to Teviq <FiArrowUpRight /></Link>
+            </div> :
             <form onSubmit={handleSubmit} noValidate>
               <div className="booking-form-title"><h2>Tell us a little about you.</h2><p>A few details, and we can make the demo useful.</p></div>
+              {import.meta.env.DEV && <p className="booking-preview">Preview only · No request will be sent</p>}
               {submitMessage && <div className="booking-error" role="alert">{submitMessage}</div>}
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className={labelClass}>Your name <span aria-hidden="true">*</span><input className={inputClass} name="fullName" type="text" autoComplete="name" required placeholder="Full name" /></label>
@@ -139,7 +151,7 @@ function BookDemoPage() {
                 <label className={labelClass}>Monthly orders (if applicable)<select className={inputClass} name="monthlyOrders" defaultValue=""><option value="">Select orders</option>{orderOptions.map(option => <option key={option} value={option}>{option}</option>)}</select></label>
               </div></details>
               <label className={labelClass}>What would you like help with?<textarea className={`${inputClass} min-h-[105px] resize-y`} name="message" placeholder="Your channels, customer questions, sales objections, or support challenges…" /></label>
-              <button type="submit" disabled={isSubmitting} className="button-violet booking-submit disabled:cursor-not-allowed disabled:opacity-70">{isSubmitting ? 'Sending your request…' : 'Book my free demo'}{!isSubmitting && <FiArrowUpRight />}</button>
+              <button type="submit" aria-busy={isSubmitting} disabled={isSubmitting} className="button-violet booking-submit disabled:cursor-not-allowed disabled:opacity-70">{isSubmitting ? (import.meta.env.DEV ? 'Checking details…' : 'Sending your request…') : 'Book my free demo'}{!isSubmitting && <FiArrowUpRight />}</button>
               <p className="booking-privacy">Required fields are marked *. Your details help us respond to this request. <Link to="/privacy">Privacy policy</Link></p>
             </form>}
           </motion.div>

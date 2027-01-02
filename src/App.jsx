@@ -27,7 +27,7 @@ function App() {
     <MotionConfig reducedMotion="user"><BrowserRouter>
       <ScrollToTop />
       <SiteShell />
-      <Analytics />
+      {import.meta.env.PROD && <Analytics />}
     </BrowserRouter></MotionConfig>
   );
 }
@@ -76,19 +76,22 @@ function SiteShell() {
 
   if (!pageExists) {
     return (
-      <main className="grid min-h-screen place-items-center bg-white px-6 text-center text-black">
-        <div>
-          <h1 className="text-4xl font-black">Page not found</h1>
-          <p className="mt-4 text-zinc-600">The page may have moved or the address may be incorrect.</p>
-          <a href="/" className="outline-button mt-8">Back to Teviq</a>
+      <main className="info-page info-missing">
+        <div className="glass-panel info-intro">
+          <span className="info-kicker">404</span>
+          <h1>Page not found</h1>
+          <p>The page may have moved or the address may be incorrect.</p>
+          <a href="/" className="button-violet">Back to Teviq</a>
         </div>
       </main>
     );
   }
 
   return (
-    <div className="min-h-screen overflow-hidden bg-white font-sans text-black">
+    <div className="site-shell">
+      <a className="skip-site" href="#site-content">Skip to content</a>
       <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} closeMenu={closeMenu} />
+      <div id="site-content" tabIndex={-1}>
       <Routes>
         <Route path="/" element={<HomePage openFaq={openFaq} setOpenFaq={setOpenFaq} />} />
         <Route path="/product" element={<ProductPage />} />
@@ -104,6 +107,7 @@ function SiteShell() {
         <Route path="/blog" element={<PlaceholderPage eyebrow="BLOG" title="Insights for AI-led ecommerce support" subtitle="Articles, playbooks, and product thinking from Teviq are coming soon." />} />
         <Route path="/help" element={<PlaceholderPage eyebrow="HELP CENTER" title="Teviq Help Center" subtitle="Setup guides, product support, and implementation resources are coming soon." />} />
       </Routes>
+      </div>
       <Footer />
       <ChatGreetingBubble />
     </div>
