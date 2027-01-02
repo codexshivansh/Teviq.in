@@ -1,6 +1,7 @@
-import { motion } from 'framer-motion';
-import { fadeInUp, stagger } from '../lib/animations';
+import { FiArrowLeft } from 'react-icons/fi';
+import { Link } from '../lib/router';
 import FinalCTA from '../components/FinalCTA';
+import './information.css';
 
 function LegalPage({ type }) {
   const isPrivacy = type === 'privacy';
@@ -14,23 +15,23 @@ function LegalPage({ type }) {
 
   return (
     <main>
-      <section className="bg-white pb-24 pt-32 md:pb-[150px] md:pt-[150px]">
-        <motion.div className="container-shell max-w-3xl" initial="hidden" animate="visible" variants={stagger}>
-          <motion.p variants={fadeInUp} className="eyebrow">{isPrivacy ? 'PRIVACY' : 'TERMS'}</motion.p>
-          <motion.h1 variants={fadeInUp} className="mt-6 text-balance text-[42px] font-black leading-none tracking-[-0.04em] text-black sm:text-6xl">
-            {title}
-          </motion.h1>
-          <motion.p variants={fadeInUp} className="mt-7 text-[17px] leading-[1.7] text-zinc-500">
-            {subtitle}
-          </motion.p>
-          <motion.div variants={stagger} className="mt-14 space-y-4">
-            {points.map((point) => (
-              <motion.div key={point} variants={fadeInUp} className="rounded-[20px] border border-zinc-100 bg-white p-6 shadow-card">
-                <p className="text-[17px] leading-[1.7] text-zinc-600">{point}</p>
-              </motion.div>
+      <section className="info-page">
+        <div className="container-shell info-article">
+          <Link to="/policies" className="info-back"><FiArrowLeft aria-hidden="true" /> All policies</Link>
+          <header className="info-intro">
+            <p className="info-kicker">{isPrivacy ? 'PRIVACY' : 'TERMS'}</p>
+            <h1>{title}</h1>
+            <p className="info-summary">{subtitle}</p>
+          </header>
+          <ol className="glass-panel info-terms">
+            {points.map((point, index) => (
+              <li key={point}>
+                <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <p>{point}</p>
+              </li>
             ))}
-          </motion.div>
-        </motion.div>
+          </ol>
+        </div>
       </section>
       <FinalCTA />
     </main>

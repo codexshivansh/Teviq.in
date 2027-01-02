@@ -84,15 +84,6 @@ body[data-teviq-site-mascot] .teviq-chat-message-row.bot::before {
   background: var(--teviq-mascot-art) center / contain no-repeat;
 }
 
-body[data-teviq-site-mascot] .teviq-site-chat-greeting {
-  bottom: calc(100px + env(safe-area-inset-bottom));
-}
-
-@media (max-width: 640px) {
-  body[data-teviq-site-mascot] .teviq-chat-button { --mascot-size: 54px; }
-  body[data-teviq-site-mascot] .teviq-site-chat-greeting { bottom: calc(82px + env(safe-area-inset-bottom)); }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   body[data-teviq-site-mascot] .teviq-chat-button {
     animation: teviq-mascot-shadow var(--teviq-mascot-float-timing);
@@ -130,4 +121,56 @@ body[data-teviq-site-mascot] .teviq-site-chat-greeting {
 @keyframes teviq-mascot-shadow {
   0%, 100% { background-size: 58% 14%; }
   50% { background-size: 48% 12%; }
+}
+/* Teviq's own site only. The distributed widget keeps its embedded styles. */
+body[data-teviq-site-mascot] .teviq-chat-window {
+  background:var(--paper); color:var(--ink); border-color:white;
+  box-shadow:var(--rim),0 28px 100px #24154433,0 0 0 1px #56348920;
+}
+body[data-teviq-site-mascot] .teviq-chat-window :is(.teviq-chat-header,.teviq-chat-form) {
+  background:white; border-color:var(--line);
+}
+body[data-teviq-site-mascot] .teviq-chat-window .teviq-chat-messages {
+  background:linear-gradient(#ffffff9c,#faf9fef7 76%),url('/liquid-lilac.webp') center/cover;
+}
+body[data-teviq-site-mascot] .teviq-chat-window :is(.teviq-chat-title,.teviq-card-title,.teviq-card-copy,.teviq-chat-message,.teviq-quick-reply,.teviq-chat-input) {
+  font-family:'DM Sans',sans-serif;
+}
+body[data-teviq-site-mascot] .teviq-chat-window .teviq-card-welcome {
+  background:transparent; border:0; box-shadow:none; padding-top:14px;
+}
+body[data-teviq-site-mascot] .teviq-chat-window .teviq-card-welcome .teviq-card-title {
+  font-size:clamp(26px,7vw,32px); font-weight:600; letter-spacing:-.045em; line-height:1.16;
+}
+body[data-teviq-site-mascot] .teviq-chat-window .teviq-card-welcome .teviq-card-copy {
+  font-size:16px; line-height:1.55; letter-spacing:-.012em; margin-top:10px; color:var(--muted);
+}
+body[data-teviq-site-mascot] .teviq-chat-window :is(.teviq-chat-status,.teviq-powered,.teviq-powered a) {
+  color:var(--muted); opacity:1;
+}
+body[data-teviq-site-mascot] .teviq-chat-window .teviq-quick-reply {
+  background:#ffffffc9; color:var(--ink); border:var(--edge); box-shadow:var(--rim),0 3px 10px #53378810;
+  padding:16px 22px 16px 14px; line-height:1.4; border-radius:18px; font-size:14px; font-weight:560;
+}
+body[data-teviq-site-mascot] .teviq-chat-window .teviq-quick-reply:hover:not(:disabled) {
+  background:white; color:var(--violet); box-shadow:var(--rim),0 8px 16px #53279a17;
+}
+body[data-teviq-site-mascot] .teviq-chat-window .teviq-quick-reply::after {
+  top:50%; right:10px; color:var(--violet);
+}
+body[data-teviq-site-mascot] .teviq-chat-window :is(.teviq-chat-close,.teviq-chat-message.bot,.teviq-suggestion-chip) {
+  background:#f2ecff; border-color:#e4d7ff; color:var(--ink);
+}
+body[data-teviq-site-mascot] .teviq-chat-window .teviq-chat-message { font-size:15px; }
+body[data-teviq-site-mascot] .teviq-chat-window .teviq-chat-input {
+  background:var(--paper); border-color:#ccc3de; font-size:16px;
+}
+body[data-teviq-site-mascot] .teviq-chat-input::placeholder { color:#6d627e; opacity:1; }
+body[data-teviq-site-mascot] .teviq-chat-window :focus-visible {
+  outline:2px solid var(--violet); outline-offset:1px;
+}
+body[data-teviq-site-mascot] .teviq-chat-window :is(.teviq-chat-title,.teviq-card-title) { color:var(--ink); }
+@media(max-width:355px) {
+  body[data-teviq-site-mascot] .teviq-chat-window .teviq-quick-replies { grid-template-columns:1fr; }
+  body[data-teviq-site-mascot] .teviq-chat-window .teviq-quick-reply { min-height:54px; }
 }

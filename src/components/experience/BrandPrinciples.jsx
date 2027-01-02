@@ -1,18 +1,22 @@
-import { FiBookOpen, FiUsers, FiMessageCircle } from 'react-icons/fi';
+import { FiBookOpen, FiLayers, FiUsers } from 'react-icons/fi';
 
 const principles = [
-  { icon: FiBookOpen, title: 'Your knowledge, at the centre.', text: 'Answers grounded in your FAQs, policies and product details.' },
-  { icon: FiMessageCircle, title: 'One conversation space.', text: 'Website, WhatsApp and Instagram, with channel activation subject to eligibility.' },
-  { icon: FiUsers, title: 'Your team stays in control.', text: 'Step into the conversation whenever a personal touch matters.' },
+  { icon: FiBookOpen, title: 'Your business knowledge', text: 'Answers based on your products, FAQs and policies.' },
+  { icon: FiLayers, title: 'One shared inbox', text: 'Keep website chats, WhatsApp and Instagram DMs together.' },
+  { icon: FiUsers, title: 'Human handoff', text: 'Your team can step into any conversation with the full history.' },
 ];
 
 export default function BrandPrinciples() {
-  return <section className="brand-principles" aria-label="The Teviq approach">
+  return (
     <div className="container-shell">
-      <p className="brand-principles-label">THOUGHTFUL AI. BUILT AROUND YOUR BUSINESS.</p>
-      <div className="brand-principles-grid">{principles.map(({icon: Icon, title, text}) =>
-        <div className="brand-principle" key={title}><Icon aria-hidden="true" /><div><h2>{title}</h2><p>{text}</p></div></div>
-      )}</div>
+      <ul className="principles glass-panel" aria-label="The Teviq approach">
+        {principles.map(({icon: Icon, title, text}) => (
+          <li key={title}>
+            <span className="principle-symbol"><Icon aria-hidden="true" /></span>
+            <div><h2>{title}</h2><p>{text}</p></div>
+          </li>
+        ))}
+      </ul>
     </div>
-  </section>;
+  );
 }

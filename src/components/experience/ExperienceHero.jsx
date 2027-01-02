@@ -1,46 +1,77 @@
-import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { FiArrowUpRight, FiPlay } from 'react-icons/fi';
+import { useId } from 'react';
+import { FiArrowRight, FiArrowUpRight, FiGlobe, FiPlay } from 'react-icons/fi';
+import { FaWhatsapp, FaInstagram } from 'react-icons/fa';
+import { HiSparkles } from 'react-icons/hi2';
 import { Link } from '../../lib/router';
+import { formatPrice, workspaceRates } from '../../data/workspacePricing';
+import heroBot from '../../assets/teviq-hero.jpg';
+import BrandPrinciples from './BrandPrinciples';
 import ProductExperience from './ProductExperience';
-import { smoothEase } from './Reveal';
+import './landing.css';
+
+const channels = [
+  ['WhatsApp', FaWhatsapp],
+  ['Instagram', FaInstagram],
+  ['Website', FiGlobe],
+];
+
+function AssistantOrbit() {
+  const shape = useId();
+  return (
+    <div className="assistant-orbit" role="group" aria-label="Choose a sample conversation">
+      <div className="orbit-loop" aria-hidden="true" />
+      <div className="orbit-loop orbit-back" aria-hidden="true" />
+      <div className="orbit-base" aria-hidden="true"><span /></div>
+      <div className="orbit-face" aria-hidden="true">
+        {/* Frame the original full-resolution mascot inside its silhouette. */}
+        <svg viewBox="246 219 581 558" focusable="false">
+          <defs>
+            <clipPath id={shape}>
+              <path d="M289 401C323 297 425 223 538 223C654 223 753 293 788 399L791 399C827 419 840 559 782 580L778 576Q753 627 712 662L748 770Q749 774 744 772L608 716C478 750 348 681 296 568L287 577C231 556 243 412 282 396Z" />
+            </clipPath>
+          </defs>
+          <image width="1066" height="960" clipPath={`url(#${shape})`} href={heroBot} />
+        </svg>
+      </div>
+      {channels.map(([name, Icon]) => (
+        <Link key={name} className={`channel-lens lens-${name.toLowerCase()}`}
+          to={`/?channel=${name.toLowerCase()}#workspace`}
+          aria-label={`Preview ${name} conversation`} title={`Preview ${name} chat`}>
+          <Icon aria-hidden="true" />
+        </Link>
+      ))}
+      <i className="dewdrop drop-one" /><i className="dewdrop drop-two" />
+      <i className="dewdrop drop-three" />
+    </div>
+  );
+}
 
 export default function ExperienceHero() {
-  const ref = useRef(null);
-  const reduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 0.65], [0, 45]);
   return (
-    <section ref={ref} id="top" className="new-hero">
-      <div className="hero-aura hero-aura-one" aria-hidden="true" /><div className="hero-aura hero-aura-two" aria-hidden="true" />
-      <div className="container-shell hero-content">
-        <div className="hero-copy">
-        <motion.div className="hero-announcement" initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}><span className="status-pip" /> AI support &amp; sales for B2B and D2C</motion.div>
-        <h1 className="hero-headline">
-          <motion.span initial={reduceMotion ? false : { opacity: 0, y: 36 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: smoothEase }}>AI that supports</motion.span>
-          <motion.span initial={reduceMotion ? false : { opacity: 0, y: 36 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.1, ease: smoothEase }}>and <em>helps you sell.</em></motion.span>
-        </h1>
-        <motion.p className="hero-description" initial={reduceMotion ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.22, ease: smoothEase }}>Teviq answers customer questions, explains your products or services, and handles sales objections using your business knowledge. On your website, WhatsApp and Instagram.</motion.p>
-        <motion.div className="hero-actions" initial={reduceMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.32, ease: smoothEase }}>
-          <Link to="/book-demo" className="button-ink">Book a free demo <FiArrowUpRight /></Link>
-          <Link to="/live-demo" className="button-text"><span className="play-circle"><FiPlay /></span> Explore demo previews</Link>
-        </motion.div>
-        <div className="hero-footnote">Your knowledge. Your channels. Your team in control.<br />One workspace from ₹999/month in India</div>
+    <>
+      <section id="top" className="liquid-hero">
+        <div className="container-shell launch-grid">
+          <div className="launch-copy">
+            <span className="launch-label"><HiSparkles /> Built for B2B &amp; D2C</span>
+            <h1>AI support that<br /><em>helps you sell.</em></h1>
+            <p>Teviq uses your business knowledge to answer questions and guide buyers across your website, WhatsApp and Instagram.</p>
+            <div className="launch-actions">
+              <Link to="/book-demo" className="button-violet">Book a free demo <FiArrowUpRight /></Link>
+              <Link to="/#workspace" className="button-outline"><FiPlay /> See it in action</Link>
+            </div>
+            <Link className="launch-price" to="/pricing">
+              From {formatPrice(workspaceRates.INR.monthlyMinor, 'INR')}/month in India <FiArrowRight />
+            </Link>
+          </div>
+          <AssistantOrbit />
         </div>
-        <div className={`hero-art ${reduceMotion ? 'is-motion-paused' : ''}`} aria-hidden="true">
-          <img src="/hero-human-ai-network.jpg" alt="" width="1660" height="948" fetchpriority="high" decoding="async" />
-          <svg className="hero-network-flow" viewBox="0 0 1600 850" preserveAspectRatio="xMidYMid slice" focusable="false">
-            <path className="network-track" d="M850 130 C1080 15 1250 230 1600 70 M820 740 C1080 550 1260 810 1600 670" />
-            <path className="network-travel" d="M850 130 C1080 15 1250 230 1600 70 M820 740 C1080 550 1260 810 1600 670" />
-            <circle cx="850" cy="130" r="4" /><circle cx="820" cy="740" r="4" />
-          </svg>
-          <span className="hero-network-signal signal-one" /><span className="hero-network-signal signal-two" />
-        </div>
-        <motion.div style={reduceMotion ? undefined : { y }} className="hero-product-stage" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.35, ease: smoothEase }}>
-          <div className="product-stage-label"><span>THREE CHANNELS. ONE CONVERSATION SPACE.</span></div>
-          <ProductExperience />
-        </motion.div>
-      </div>
-    </section>
+        <BrandPrinciples />
+      </section>
+      <section className="workspace-tour container-shell" id="workspace" aria-label="Interactive product demo">
+        <h2>Three channels. <em>One inbox.</em></h2>
+        <ProductExperience />
+        <Link className="button-text" to="/live-demo">Explore demo storefronts <FiArrowUpRight /></Link>
+      </section>
+    </>
   );
 }
