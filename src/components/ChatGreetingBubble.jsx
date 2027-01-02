@@ -54,7 +54,7 @@ function ChatGreetingBubble() {
   if (!visible || dismissed) return null;
   return (
     <div className="site-greeting glass-panel">
-      <button type="button" onClick={openWidget}>Chat with us</button>
+      <button type="button" onClick={openWidget}>Hi! May I help you?</button>
       <button type="button" aria-label="Dismiss chat greeting" onClick={dismissGreeting}>
         <FiX aria-hidden="true" />
       </button>

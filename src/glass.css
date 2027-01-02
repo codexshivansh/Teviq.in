@@ -114,16 +114,16 @@ h1 em,h2 em { color:var(--violet); font-family:'Instrument Serif',Georgia,serif;
   .site-nav,.glass-panel { background:#fffdff; }
 }
 
-/* Keep the launcher in reach and reserve the greeting for an empty gutter. */
+/* Keep the one-second greeting visible beside the responsive launcher. */
 .site-greeting {
-  position:fixed; bottom:96px; right:16px; display:none; align-items:center;
+  position:fixed; bottom:calc(96px + env(safe-area-inset-bottom)); right:max(16px,env(safe-area-inset-right)); display:flex; align-items:center;
+  max-width:calc(100vw - 32px);
   z-index:110; font-size:14px; font-weight:600; background-color:#faf7fff2;
   padding-inline:16px 4px; animation:lift-in .26s var(--ease);
 }
 .site-greeting button { min-height:40px; border-radius:18px; }
 .site-greeting button+button { display:grid; place-items:center; width:36px; color:var(--muted); }
 .site-greeting button:hover { color:var(--violet); }
-@media(min-width:1540px) { .site-greeting { display:flex; } }
 @media(max-width:1380px) {
   body[data-teviq-site-mascot] .teviq-chat-button {
     --mascot-size:50px; right:max(8px,env(safe-area-inset-right)); bottom:max(12px,env(safe-area-inset-bottom));
@@ -131,6 +131,7 @@ h1 em,h2 em { color:var(--violet); font-family:'Instrument Serif',Georgia,serif;
 }
 /* On smaller screens the launcher gets its own space in the navigation. */
 @media(max-width:1100px) {
+  .site-greeting { top:96px; bottom:auto; right:calc(5% + 16px); }
   body[data-teviq-site-mascot] .nav-book { margin-right:49px; }
   body[data-teviq-site-mascot]:has(.site-header) .teviq-chat-button {
     --mascot-size:40px; top:34px; right:calc(5% + 16px); left:auto; bottom:auto;
@@ -139,6 +140,7 @@ h1 em,h2 em { color:var(--violet); font-family:'Instrument Serif',Georgia,serif;
   .teviq-chat-button .teviq-mascot-float { animation:none; }
 }
 @media(max-width:900px) {
+  .site-greeting { top:82px; right:max(16px,env(safe-area-inset-right)); }
   body[data-teviq-site-mascot] .nav-book { margin-right:50px; }
   body[data-teviq-site-mascot]:has(.site-header) .teviq-chat-button { top:22px; right:72px; }
 }
