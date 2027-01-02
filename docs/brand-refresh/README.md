@@ -29,4 +29,12 @@ Pricing, launch restrictions, policies, lead capture, 404 routing, SEO, security
 - Undefined-route UI and existing hosting rewrite tests pass. Local Vite status is not claimed as hosted HTTP 404 verification.
 - Independent read-only review found mascot CSS specificity/alignment issues; corrected before final screenshots.
 
+## Founder correction — mascot cutout
+
+The square visible behind the knowledge-section mascot came from the inherited rectangular `box-shadow` on the former icon container. The WebP already has transparent corners. Clearing the shadow on all static `brand-assistant` containers removes the artifact without altering the artwork, geometry, launcher motion or chatbot code. The closing mascot's image-shaped shadow remains unchanged.
+
+Verified at 390px and 1440px: all three static mascot containers have transparent backgrounds, zero borders and no box shadow; images load, with no horizontal overflow or page errors. See `mascot-correction.json`. Before/after screenshot comparison and independent review confirm the cutout. Build and all three routing/pricing regression tests pass. Updated screenshots are in the shared workspace `output/brand-refinement/mascot-cutout-{390,1440}.png` and `knowledge-{390,1440}.png`.
+
+Separate demo correction: widget draft PR https://github.com/codexshivansh/Teviq-Support-AI-Widget/pull/3 changes only the demo title to `Vastra Demo` and navbar to `Vastra`. No widget attribution, connection configuration or runtime changes. Both corrections remain preview-only.
+
 Preview for founder visual approval; do not merge or deploy production until approved.

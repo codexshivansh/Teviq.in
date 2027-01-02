@@ -16,7 +16,8 @@
 .experience-window { border-color: #d5cbdc; box-shadow: 0 24px 70px #3824480c, 0 2px 8px #38244805; }
 .experience-toolbar { background: #f6f3fa; }
 /* Original mascot artwork, static in product illustrations. */
-.teviq-symbol.brain-logo.brand-assistant { background: transparent; border: 0; padding: 0; width: 42px; height: 42px; border-radius: 0; }
+/* Clear the old rectangular icon shadow so the transparent mascot stays a cutout. */
+.teviq-symbol.brain-logo.brand-assistant { background: transparent; border: 0; padding: 0; width: 42px; height: 42px; border-radius: 0; box-shadow: none; }
 .journey-hub.brain-logo.brand-assistant { position: absolute; left: 50%; transform: translateX(-50%); width: 52px; height: 52px; }
 .brand-assistant img { width: 100%; height: 100%; object-fit: contain; }
 .mini-bubble .brain-logo.brand-assistant { width: 30px; height: 30px; }
