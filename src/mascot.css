@@ -13,6 +13,10 @@ body[data-teviq-site-mascot] .teviq-chat-button {
   will-change: auto;
 }
 
+@media (max-width: 640px) {
+  body[data-teviq-site-mascot] .teviq-chat-button { --mascot-size: 54px; }
+}
+
 body[data-teviq-site-mascot] .teviq-chat-button:hover {
   box-shadow: none;
   filter: none;

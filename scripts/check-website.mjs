@@ -69,9 +69,45 @@ try {
   await resize(390);
   await page.locator('main a[href="/"]').first().click();
   await expect(page).toHaveURL(baseURL + '/');
-  // Ensure the local mock is active before sending synthetic input.
-  await expect(page.locator('script[data-brand-id="teviq"]')).toHaveAttribute('data-api-url', '/__preview');
-  await page.locator('.teviq-chat-button').click();
+  // Independent tabs keep dismissal scoped to each session.
+  for (const width of [320, 1440, 390]) {
+    const tab = width === 390 ? page : await context.newPage();
+    if (tab !== page) {
+      await tab.setViewportSize({ width, height: width < 640 ? 780 : 900 });
+      await tab.goto('/');
+    }
+    await expect(tab.locator('script[data-brand-id="teviq"]')).toHaveAttribute('data-api-url', '/__preview');
+    const launcher = tab.locator('.teviq-chat-button');
+    const greeting = tab.locator('.site-greeting');
+    const prompt = greeting.getByRole('button', { name: 'Hi! May I help you?' });
+    const opened = tab.locator('.teviq-chat-window.is-open');
+    await expect(tab.locator('main h1')).toBeVisible({ timeout: 15000 });
+    await expect(prompt).toBeVisible();
+    await expect(launcher.locator('.teviq-mascot-face')).toBeVisible();
+    await expect(launcher).toHaveCSS('position', 'fixed');
+    const [button, bubble] = await Promise.all([launcher.boundingBox(), greeting.boundingBox()]);
+    const right = width - button.x - button.width;
+    const bottom = tab.viewportSize().height - button.y - button.height;
+    assert(right >= 0 && right <= 40 && bottom >= 0 && bottom <= 40, 'Launcher must float at bottom right @ ' + width);
+    assert(bubble.x >= 0 && bubble.x + bubble.width <= width && bubble.x + bubble.width > button.x &&
+      bubble.y + bubble.height <= button.y, 'Greeting must fit above the mascot @ ' + width);
+    if (width === 320) {
+      await greeting.getByRole('button', { name: 'Dismiss chat greeting' }).click();
+      await expect(greeting).toBeHidden();
+      await expect(opened).toHaveCount(0);
+      await tab.reload();
+      await expect(tab.locator('main h1')).toBeVisible({ timeout: 15000 });
+      await expect(launcher).toBeVisible();
+      await tab.waitForTimeout(1200); // Beyond the one-second greeting delay.
+      await expect(greeting).toBeHidden();
+    } else {
+      await (tab === page ? launcher : prompt).click();
+      await expect(opened).toBeVisible();
+      await expect(greeting).toBeHidden();
+    }
+    if (tab !== page) await tab.close();
+  }
+  console.log('Checked floating mascot, greeting, dismissal across reload and both chat entry points.');
   const chat = page.locator('.teviq-chat-window.is-open');
   await expect(chat).toContainText(/simulated/i);
   await expect(chat.locator('.teviq-chat-close')).toBeFocused();
