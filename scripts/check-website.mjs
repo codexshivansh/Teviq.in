@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium, expect } = require('@playwright/test');
 const AxeBuilder = process.argv.includes('--axe') && require('@axe-core/playwright').default;
-const baseURL = 'http://127.0.0.1:5173';
+const baseURL = process.env.TEVIQ_WEBSITE_TEST_URL || 'http://127.0.0.1:5173';
 const { rewrites } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url)));
 const routes = ['/', ...rewrites.map(({ source }) => source)];
 const missing = '/missing-preview-route';
@@ -71,7 +71,46 @@ try {
   await expect(page).toHaveURL(baseURL + '/');
   // Ensure the local mock is active before sending synthetic input.
   await expect(page.locator('script[data-brand-id="teviq"]')).toHaveAttribute('data-api-url', '/__preview');
-  await page.locator('.teviq-chat-button').click();
+  // A fresh visitor must see the greeting at every supported viewport, not only ultrawide screens.
+  const greeting = page.locator('.site-greeting');
+  const greetingButton = greeting.getByRole('button', { name: 'Hi! May I help you?' });
+  await expect(greetingButton).toBeVisible({ timeout: 3000 });
+  for (const width of [320, 390, 768, 1024, 1440, 1600]) {
+    await resize(width);
+    await expect(greetingButton).toBeVisible();
+    await expect(greetingButton).toBeInViewport();
+    const [bubble, launcher] = await Promise.all([
+      greeting.boundingBox(), page.locator('.teviq-chat-button').boundingBox(),
+    ]);
+    assert(bubble.x >= 0 && bubble.x + bubble.width <= width, 'Greeting must fit viewport');
+    assert(width <= 1100 ? bubble.y >= launcher.y + launcher.height : bubble.y + bubble.height <= launcher.y,
+      'Greeting must clear the responsive mascot');
+  }
+  await resize(390);
+  const greetingMenu = page.locator('header button[aria-controls="mobile-navigation"]');
+  await greetingMenu.click();
+  const homeLink = page.locator('#mobile-navigation a[href="/"]');
+  await expect(homeLink).toBeVisible();
+  assert(await homeLink.evaluate(link => {
+    const nav = link.getBoundingClientRect();
+    const bubble = document.querySelector('.site-greeting').getBoundingClientRect();
+    const left = Math.max(nav.left, bubble.left), right = Math.min(nav.right, bubble.right);
+    const top = Math.max(nav.top, bubble.top), bottom = Math.min(nav.bottom, bubble.bottom);
+    if (left >= right || top >= bottom) return true;
+    return link.contains(document.elementFromPoint((left + right) / 2, (top + bottom) / 2));
+  }), 'Greeting must not intercept mobile navigation');
+  await page.keyboard.press('Escape');
+  await expect(greetingButton).toBeVisible();
+  await greeting.getByRole('button', { name: 'Dismiss chat greeting' }).click();
+  await expect(greeting).toHaveCount(0);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForTimeout(1100);
+  await expect(greeting).toHaveCount(0);
+  await page.evaluate(() => sessionStorage.removeItem('teviq_chat_greeting_dismissed'));
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(greetingButton).toBeVisible({ timeout: 3000 });
+  await greetingButton.click();
+  await expect(greeting).toHaveCount(0);
   const chat = page.locator('.teviq-chat-window.is-open');
   await expect(chat).toContainText(/simulated/i);
   await expect(chat.locator('.teviq-chat-close')).toBeFocused();
