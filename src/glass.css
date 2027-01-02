@@ -118,7 +118,7 @@ h1 em,h2 em { color:var(--violet); font-family:'Instrument Serif',Georgia,serif;
 .site-greeting {
   position:fixed; bottom:calc(96px + env(safe-area-inset-bottom)); right:max(16px,env(safe-area-inset-right)); display:flex; align-items:center;
   max-width:calc(100vw - 32px);
-  z-index:110; font-size:14px; font-weight:600; background-color:#faf7fff2;
+  z-index:90; font-size:14px; font-weight:600; background-color:#faf7fff2;
   padding-inline:16px 4px; animation:lift-in .26s var(--ease);
 }
 .site-greeting button { min-height:40px; border-radius:18px; }

@@ -87,6 +87,20 @@ try {
       'Greeting must clear the responsive mascot');
   }
   await resize(390);
+  const greetingMenu = page.locator('header button[aria-controls="mobile-navigation"]');
+  await greetingMenu.click();
+  const homeLink = page.locator('#mobile-navigation a[href="/"]');
+  await expect(homeLink).toBeVisible();
+  assert(await homeLink.evaluate(link => {
+    const nav = link.getBoundingClientRect();
+    const bubble = document.querySelector('.site-greeting').getBoundingClientRect();
+    const left = Math.max(nav.left, bubble.left), right = Math.min(nav.right, bubble.right);
+    const top = Math.max(nav.top, bubble.top), bottom = Math.min(nav.bottom, bubble.bottom);
+    if (left >= right || top >= bottom) return true;
+    return link.contains(document.elementFromPoint((left + right) / 2, (top + bottom) / 2));
+  }), 'Greeting must not intercept mobile navigation');
+  await page.keyboard.press('Escape');
+  await expect(greetingButton).toBeVisible();
   await greeting.getByRole('button', { name: 'Dismiss chat greeting' }).click();
   await expect(greeting).toHaveCount(0);
   await page.reload({ waitUntil: 'networkidle' });
