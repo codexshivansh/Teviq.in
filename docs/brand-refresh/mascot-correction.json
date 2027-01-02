@@ -1,0 +1,18 @@
+[
+  {
+    "width": 390,
+    "staticMascotCount": 3,
+    "transparentBackground": true,
+    "boxShadow": "none",
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "staticMascotCount": 3,
+    "transparentBackground": true,
+    "boxShadow": "none",
+    "overflow": false,
+    "errors": []
+  }
+]
